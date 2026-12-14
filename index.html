@@ -1,1890 +1,1728 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#F9F5F0" />
-  <title>Crumb &amp; Whisk — Digital Bakery Catalogue | Pune</title>
-  <meta name="description" content="Handcrafted eggless & classic cakes, brownies, cupcakes, and hampers in Pune. Configure weight, quantity, and send your order directly on WhatsApp." />
+  <title>JKT's Panwich™ | Super Crispy Slow-Roasted Sandwiches • Pune</title>
+  <meta name="description" content="JKT's Panwich™ — Pune's woman-led, 100% Pure Veg slow-roasted Panwich shop. Original recipes, whole wheat bread, and house-made sauces. Order direct on WhatsApp." />
+
+  <!-- Google Fonts: Fredoka (Chunky Brand Display) + Plus Jakarta Sans (Clean UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #F9F5F0;
-      --surface: #FFFFFF;
-      --surface-2: #F2EBE2;
-      --espresso: #18100C;
-      --espresso-2: #2B1D16;
-      --ink: #18100C;
-      --ink-sub: #5D4E46;
-      --ink-mute: #8D7D74;
-      --accent: #A43E26;
-      --accent-dark: #842E1A;
-      --accent-soft: #FBF0EC;
-      --veg: #15803D;
-      --veg-bg: #DCFCE7;
-      --egg: #B45309;
-      --egg-bg: #FEF3C7;
-      --wa: #16A34A;
-      --wa-dark: #15803D;
-      --border: rgba(24, 16, 12, 0.08);
-      --border-strong: rgba(24, 16, 12, 0.14);
-      --shadow-sm: 0 2px 8px rgba(24, 16, 12, 0.04);
-      --shadow-md: 0 12px 32px -8px rgba(24, 16, 12, 0.09), 0 2px 6px rgba(24, 16, 12, 0.03);
-      --shadow-lg: 0 24px 48px -12px rgba(24, 16, 12, 0.18);
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --safe-b: env(safe-area-inset-bottom, 0px);
+      /* JKT's Panwich Brand Tokens */
+      --bg-cream: #FFF8EE;
+      --bg-card: #FFFFFF;
+      --bg-warm: #FFEFD8;
+      --brand-orange: #FF6B00;
+      --brand-orange-dark: #E05600;
+      --brand-green: #147A3D;
+      --brand-green-light: #E8F7EE;
+      --ink-dark: #1E1915;
+      --ink-muted: #5C5249;
+      --border-ink: #1E1915;
+      --shadow-hard: 4px 4px 0px #1E1915;
+      --shadow-hard-sm: 2px 2px 0px #1E1915;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --nav-height: 68px;
+      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    *, *::before, *::after {
+    /* Night Kiosk Vibe Mode */
+    body.night-mode {
+      --bg-cream: #151716;
+      --bg-card: #1F2421;
+      --bg-warm: #262C28;
+      --ink-dark: #FFF8EE;
+      --ink-muted: #C4BDB4;
+      --border-ink: #FF8A2B;
+      --brand-green-light: #193826;
+      --shadow-hard: 4px 4px 0px #FF6B00;
+      --shadow-hard-sm: 2px 2px 0px #FF6B00;
+    }
+
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
+    html, body {
+      max-width: 100%;
       overflow-x: hidden;
-      padding-bottom: calc(96px + var(--safe-b));
-      -webkit-font-smoothing: antialiased;
+      background-color: var(--bg-cream);
+      color: var(--ink-dark);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    h1, h2, h3, .display {
-      font-family: 'Fraunces', Georgia, serif;
-      letter-spacing: -0.02em;
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', cursive, sans-serif;
+      letter-spacing: -0.01em;
     }
 
-    .wrap {
-      max-width: 1120px;
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 18px;
     }
-    @media (min-width: 768px) {
-      .wrap { padding: 0 32px; }
+
+    /* Top Sticky Glass Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      height: var(--nav-height);
+      background: rgba(255, 248, 238, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border-ink);
+      transition: background 0.3s ease;
     }
 
-    /* Minimal Concept Micro-Bar */
-    .top-note {
-      background: var(--espresso);
-      color: rgba(255, 248, 240, 0.78);
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-align: center;
-      padding: 7px 14px;
-      letter-spacing: 0.03em;
+    body.night-mode .site-header {
+      background: rgba(21, 23, 22, 0.9);
     }
-    .top-note strong { color: #F3C483; font-weight: 600; }
 
-    /* Crisp App-Style Header */
-    header {
-      padding: 18px 0 16px;
+    .header-inner {
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
 
-    .brand {
+    /* Brand Emblem matching IG Avatar */
+    .brand-lockup {
       display: flex;
       align-items: center;
-      gap: 12px;
-      min-width: 0;
+      gap: 10px;
       text-decoration: none;
-      color: inherit;
+      color: var(--ink-dark);
     }
 
-    .brand-emblem {
+    .brand-circle {
       width: 44px;
       height: 44px;
-      border-radius: 14px;
-      background: var(--espresso);
-      color: #F7DEC0;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(24, 16, 12, 0.16);
-      transition: transform 0.25s var(--ease);
-    }
-    .brand:hover .brand-emblem { transform: scale(1.04) rotate(-3deg); }
-
-    .brand-meta {
+      border-radius: 50%;
+      background: #FFF6E6;
+      border: 2px solid #1E1915;
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-    .brand-meta h1 {
-      font-size: 1.42rem;
-      font-weight: 700;
-      line-height: 1.05;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .brand-meta span {
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--ink-sub);
+      align-items: center;
+      justify-content: center;
+      line-height: 0.9;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 0 #1E1915;
     }
 
+    .brand-circle .jkt {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--brand-orange);
+    }
+
+    .brand-circle .pw {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 6.5px;
+      color: var(--brand-green);
+      letter-spacing: 0.03em;
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1.1;
+    }
+
+    .brand-title sup {
+      font-size: 0.6rem;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--brand-green);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Desktop Nav */
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .desktop-nav a {
+      text-decoration: none;
+      color: var(--ink-dark);
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    .desktop-nav a:hover {
+      color: var(--brand-orange);
+    }
+
+    /* Header Actions */
     .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-shrink: 0;
     }
 
-    .btn-icon-pill {
-      height: 42px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
+    .icon-pill-btn {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-ink);
+      background: var(--bg-card);
+      color: var(--ink-dark);
       font-family: inherit;
+      font-weight: 700;
       font-size: 0.8rem;
-      font-weight: 600;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      box-shadow: var(--shadow-hard-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .icon-pill-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--border-ink);
+    }
+
+    /* Tactile Brand Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
       cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.16s var(--ease), background 0.16s ease;
-    }
-    .btn-icon-pill:hover { background: var(--surface-2); }
-    .btn-icon-pill:active { transform: scale(0.95); }
-
-    /* High-Contrast Editorial Catalogue Hero */
-    .hero-banner {
-      background: linear-gradient(135deg, #1E130E 0%, #372017 58%, #5B291B 100%);
-      color: #FFF9F2;
-      border-radius: 24px;
-      padding: 24px 22px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-      overflow: hidden;
-      display: grid;
-      gap: 18px;
-    }
-    @media (min-width: 820px) {
-      .hero-banner {
-        grid-template-columns: 1.45fr 0.85fr;
-        align-items: center;
-        padding: 32px 36px;
-        gap: 32px;
-      }
+      box-shadow: var(--shadow-hard);
+      transition: transform var(--transition), box-shadow var(--transition), background-color 0.2s;
+      user-select: none;
     }
 
-    .hero-banner::after {
-      content: '';
-      position: absolute;
-      width: 280px;
-      height: 280px;
-      right: -70px;
-      top: -90px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(243, 196, 131, 0.18) 0%, transparent 70%);
-      pointer-events: none;
+    .btn:hover {
+      transform: translate(-1px, -1px);
     }
 
-    .hero-banner h2 {
-      font-size: 1.85rem;
-      line-height: 1.1;
-      font-weight: 700;
-      color: #FFF9F2;
-    }
-    @media (min-width: 768px) {
-      .hero-banner h2 { font-size: 2.35rem; }
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--border-ink);
     }
 
-    .hero-banner p {
-      font-size: 0.85rem;
-      color: rgba(255, 249, 242, 0.78);
-      margin-top: 8px;
-      max-width: 490px;
+    .btn-orange {
+      background: var(--brand-orange);
+      color: #FFFFFF;
     }
 
-    .hero-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
+    .btn-orange:hover {
+      background: var(--brand-orange-dark);
+    }
+
+    .btn-green {
+      background: var(--brand-green);
+      color: #FFFFFF;
     }
 
     .btn-cream {
-      height: 44px;
-      padding: 0 20px;
-      border-radius: 999px;
-      background: #FFF8F0;
-      color: var(--espresso);
-      font-family: inherit;
-      font-size: 0.83rem;
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: transform 0.16s var(--ease), background 0.16s ease;
+      background: var(--bg-card);
+      color: var(--ink-dark);
     }
-    .btn-cream:active { transform: scale(0.96); }
 
-    .btn-glass {
-      height: 44px;
-      padding: 0 18px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #FFF9F2;
-      font-family: inherit;
-      font-size: 0.83rem;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      transition: transform 0.16s var(--ease), background 0.16s ease;
+    /* Hero Section with Signature JKT Sunburst */
+    .hero {
+      position: relative;
+      padding: 28px 0 42px;
+      overflow: hidden;
+      border-bottom: 2px solid var(--border-ink);
+      background:
+        repeating-conic-gradient(
+          from 0deg at 78% 45%,
+          rgba(255, 107, 0, 0.11) 0deg 12deg,
+          transparent 12deg 24deg
+        ),
+        var(--bg-cream);
     }
-    .btn-glass:hover { background: rgba(255, 255, 255, 0.16); }
 
-    .hero-kpis {
+    body.night-mode .hero {
+      background:
+        repeating-conic-gradient(
+          from 0deg at 78% 45%,
+          rgba(255, 107, 0, 0.14) 0deg 12deg,
+          transparent 12deg 24deg
+        ),
+        var(--bg-cream);
+    }
+
+    .hero-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 18px;
-      padding: 14px 10px;
-      text-align: center;
-    }
-    .hero-kpis strong {
-      display: block;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #F4C88A;
-    }
-    .hero-kpis span {
-      display: block;
-      font-size: 0.69rem;
-      color: rgba(255, 249, 242, 0.72);
-      margin-top: 2px;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
     }
 
-    /* Single-Bar Rating & Progress Proof */
-    .rating-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
+    .badge-row {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .rating-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .rating-score {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .rating-stars {
-      display: inline-flex;
-      gap: 2px;
-      color: #EAB308;
-    }
-
-    .rating-progress-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      min-width: 190px;
-      max-width: 340px;
-    }
-
-    .progress-track {
-      flex: 1;
-      height: 7px;
-      background: var(--surface-2);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      width: 96%;
-      height: 100%;
-      background: linear-gradient(90deg, #D97706, #16A34A);
-      border-radius: 999px;
-    }
-
-    .rating-caption {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--ink-sub);
-      white-space: nowrap;
-    }
-
-    /* Sticky Search & Filter Bar */
-    .sticky-controls {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(249, 245, 240, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 11px 0 12px;
-    }
-
-    .controls-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .search-row {
-      display: flex;
-      align-items: center;
       gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .search-box {
-      position: relative;
-      flex: 1;
-    }
-    .search-box svg {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--ink-mute);
-      pointer-events: none;
-    }
-    .search-box input {
-      width: 100%;
-      height: 44px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      padding: 0 16px 0 40px;
-      font-family: inherit;
-      font-size: 0.86rem;
-      color: var(--ink);
-      outline: none;
-    }
-    .search-box input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(164, 62, 38, 0.12);
-    }
-
-    .filter-rails {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .rail {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .rail::-webkit-scrollbar { display: none; }
-
-    /* FSSAI Standard Square Icons */
-    .fssai-mark {
-      width: 14px;
-      height: 14px;
-      border-radius: 3px;
-      display: inline-grid;
-      place-items: center;
-      background: #FFFFFF;
-      flex-shrink: 0;
-    }
-    .fssai-mark.veg { border: 1.5px solid var(--veg); }
-    .fssai-mark.veg::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--veg); }
-
-    .fssai-mark.egg { border: 1.5px solid var(--egg); }
-    .fssai-mark.egg::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--egg); }
-
-    .chip-diet {
-      height: 35px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--ink-sub);
+    .pill-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-    .chip-diet.active[data-diet="all"] { background: var(--espresso); color: #FFF9F2; border-color: var(--espresso); }
-    .chip-diet.active[data-diet="eggless"] { background: var(--veg-bg); color: #14532D; border-color: var(--veg); }
-    .chip-diet.active[data-diet="egg"] { background: var(--egg-bg); color: #78350F; border-color: var(--egg); }
-
-    .chip-cat {
-      height: 37px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-sub);
-      font-family: inherit;
-      font-size: 0.79rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .chip-cat.active {
-      background: var(--espresso);
-      color: #FFF9F2;
-      border-color: var(--espresso);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 800;
+      border: 1.5px solid var(--border-ink);
+      background: var(--bg-card);
     }
 
-    /* High-Craft Gallery Cards */
-    main { padding-top: 22px; }
-
-    .grid-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-    .grid-header h3 { font-size: 1.65rem; font-weight: 700; }
-    .grid-count {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--ink-mute);
-      background: var(--surface-2);
-      padding: 4px 11px;
-      border-radius: 999px;
+    .pill-tag.veg {
+      background: var(--brand-green-light);
+      color: var(--brand-green);
+      border-color: var(--brand-green);
     }
 
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-    @media (min-width: 540px) {
-      .catalog-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
-      }
-    }
-    @media (min-width: 960px) {
-      .catalog-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 24px;
-      }
+    body.night-mode .pill-tag.veg {
+      color: #5CE08E;
     }
 
-    .card {
-      background: var(--surface);
-      border-radius: 22px;
-      border: 1px solid var(--border);
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
-    }
-    @media (hover: hover) {
-      .card:hover {
-        transform: translateY(-5px);
-        box-shadow: var(--shadow-lg);
-      }
-    }
-    .card:active { transform: scale(0.985); }
-
-    .card-img {
-      position: relative;
-      aspect-ratio: 16 / 10.5;
-      background: var(--surface-2);
-      overflow: hidden;
-    }
-    .card-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.55s var(--ease);
-    }
-    @media (hover: hover) {
-      .card:hover .card-img img { transform: scale(1.06); }
-    }
-
-    .card-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(24, 16, 12, 0.84);
-      backdrop-filter: blur(8px);
-      color: #FFF9F2;
-      font-size: 0.67rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.02em;
-    }
-    .card-badge.accent { background: var(--accent); }
-
-    /* Minimal Corner Veg/Non-Veg Symbol Only */
-    .card-symbols {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      display: flex;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.94);
-      padding: 4px;
-      border-radius: 6px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
-    }
-
-    .card-content {
-      padding: 18px 18px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-      gap: 14px;
-    }
-
-    .card-kicker {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--accent);
-    }
-
-    .card-title {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.32rem;
-      font-weight: 700;
-      line-height: 1.18;
-      color: var(--ink);
-      margin-top: 4px;
-    }
-
-    .card-desc {
-      font-size: 0.81rem;
-      color: var(--ink-sub);
-      margin-top: 6px;
-      line-height: 1.48;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .card-bottom {
-      display: flex;
+    .veg-dot {
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid #147A3D;
+      border-radius: 2px;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 13px;
-      border-top: 1px solid var(--border);
+      justify-content: center;
+      background: #fff;
+      flex-shrink: 0;
     }
 
-    .price-wrap small {
-      display: block;
-      font-size: 0.69rem;
-      color: var(--ink-mute);
+    .veg-dot::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #147A3D;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 7vw, 3.65rem);
+      line-height: 1.04;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 .highlight {
+      color: var(--brand-orange);
+      display: inline-block;
+    }
+
+    .hero-lead {
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      max-width: 540px;
+      margin-bottom: 22px;
       font-weight: 500;
     }
-    .price-wrap strong {
-      font-size: 1.16rem;
-      font-weight: 700;
-      color: var(--ink);
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
     }
 
-    .btn-select {
-      height: 40px;
-      padding: 0 17px;
-      border-radius: 999px;
-      background: var(--espresso);
-      color: #FFF9F2;
-      border: none;
-      font-family: inherit;
-      font-size: 0.79rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s var(--ease), background 0.16s ease;
+    .hero-cta-group .btn {
+      flex: 1 1 190px;
     }
-    .btn-select:hover { background: var(--accent); }
-    .btn-select:active { transform: scale(0.95); }
 
-    /* High-Ticket Events & Bulk Section */
-    .bulk-card {
-      margin-top: 34px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
+    /* Trust Strip */
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 20px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Hero Interactive Showcase Card (Custom Vector Panwich Stack) */
+    .hero-showcase {
+      background: repeating-conic-gradient(
+        from 0deg at 50% 55%,
+        #FF7B00 0deg 15deg,
+        #FF5E00 15deg 30deg
+      );
+      border: 2.5px solid var(--border-ink);
       border-radius: 24px;
-      padding: 24px 20px;
-      box-shadow: var(--shadow-md);
-    }
-    @media (min-width: 768px) {
-      .bulk-card { padding: 30px 32px; }
+      padding: 22px 20px;
+      box-shadow: 6px 6px 0 var(--border-ink);
+      color: #FFFFFF;
+      position: relative;
     }
 
-    .bulk-head {
+    .showcase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .showcase-label {
+      background: #1E1915;
+      color: #FFD166;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .showcase-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.75rem;
+      line-height: 1;
+      text-shadow: 2px 2px 0 #1E1915;
+    }
+
+    .panwich-stage {
+      margin: 10px auto;
+      max-width: 310px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .panwich-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 12px 14px rgba(30, 25, 21, 0.35));
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .panwich-stage:hover .panwich-svg,
+    .panwich-stage.exploded .panwich-svg {
+      transform: scale(1.03);
+    }
+
+    .panwich-stage .layer-top {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .panwich-stage .layer-mid {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .panwich-stage.exploded .layer-top {
+      transform: translateY(-16px) rotate(-2deg);
+    }
+
+    .panwich-stage.exploded .layer-mid {
+      transform: translateY(-7px);
+    }
+
+    .showcase-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(30, 25, 21, 0.85);
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+    }
+
+    .crunch-hint {
+      font-weight: 700;
+      color: #FFE5C2;
+    }
+
+    /* Section Styling */
+    .section {
+      padding: 44px 0;
+    }
+
+    .section-head {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
     }
-    .bulk-head span {
-      font-size: 0.71rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-    }
-    .bulk-head h3 { font-size: 1.68rem; font-weight: 700; }
-    .bulk-head p { font-size: 0.84rem; color: var(--ink-sub); }
 
-    .bulk-grid {
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-green);
+    }
+
+    body.night-mode .section-eyebrow {
+      color: #5CE08E;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 5vw, 2.35rem);
+      line-height: 1.1;
+    }
+
+    /* Direct Savings Banner */
+    .savings-strip {
+      background: var(--brand-green);
+      color: #FFFFFF;
+      border-top: 2px solid var(--border-ink);
+      border-bottom: 2px solid var(--border-ink);
+      padding: 12px 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .savings-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    /* Sticky Thumb-Friendly Category Filter Bar */
+    .filter-bar-wrap {
+      position: sticky;
+      top: var(--nav-height);
+      z-index: 80;
+      background: var(--bg-cream);
+      padding: 12px 0;
+      border-bottom: 1.5px solid rgba(30, 25, 21, 0.12);
+      margin-bottom: 22px;
+    }
+
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-ink);
+      background: var(--bg-card);
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .cat-pill.active {
+      background: var(--brand-orange);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    /* Menu Grid */
+    .menu-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    @media (min-width: 768px) {
-      .bulk-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      gap: 16px;
     }
 
-    .bulk-tile {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
+    .menu-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-hard);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-    }
-    .bulk-tile h4 {
-      font-family: 'Fraunces', serif;
-      font-size: 1.18rem;
-      font-weight: 700;
-    }
-    .bulk-tile p { font-size: 0.78rem; color: var(--ink-sub); margin-top: 4px; }
-    .bulk-tile-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-    .bulk-tile-foot strong { font-size: 0.9rem; color: var(--ink); }
-    .bulk-link {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--wa-dark);
-      text-decoration: none;
+      gap: 14px;
+      transition: transform 0.2s ease;
     }
 
-    /* Compact Catalogue Colophon (Not a Website Footer) */
-    .catalogue-colophon {
-      margin-top: 34px;
-      padding: 20px 0 12px;
-      border-top: 1px solid var(--border-strong);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.76rem;
-      color: var(--ink-sub);
-    }
-    .colophon-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-    .fssai-chip {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .colophon-right a {
-      color: var(--ink);
-      font-weight: 700;
-      text-decoration: none;
-      border-bottom: 1px solid var(--border-strong);
-    }
-
-    /* Floating Order Bag Dock */
-    .bag-dock {
-      position: fixed;
-      bottom: calc(14px + var(--safe-b));
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 480px;
-      background: rgba(24, 16, 12, 0.96);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      color: #FFF9F2;
-      padding: 8px 8px 8px 18px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 14px 36px rgba(16, 10, 7, 0.34);
-      z-index: 40;
-    }
-    .dock-label { font-size: 0.82rem; font-weight: 500; }
-    .dock-label strong { color: #F4C88A; font-weight: 700; }
-    .dock-btn {
-      height: 42px;
-      padding: 0 17px;
-      border-radius: 999px;
-      background: #22C55E;
-      color: #052E16;
-      border: none;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.15s var(--ease);
-    }
-    .dock-btn:active { transform: scale(0.95); }
-
-    /* Bottom Sheet Modals */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(16, 10, 7, 0.6);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      z-index: 60;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .overlay.open { display: flex; }
-    @media (min-width: 640px) {
-      .overlay { align-items: center; padding: 20px; }
-    }
-
-    .sheet {
-      background: var(--surface);
-      width: 100%;
-      max-width: 480px;
-      max-height: 92dvh;
-      border-radius: 26px 26px 0 0;
-      box-shadow: 0 -14px 48px rgba(16, 10, 7, 0.28);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      animation: rise 0.28s var(--ease) forwards;
-    }
-    @media (min-width: 640px) {
-      .sheet { border-radius: 26px; }
-    }
-    @keyframes rise {
-      from { transform: translateY(34px); opacity: 0.7; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .sheet-banner {
-      position: relative;
-      height: 185px;
-      flex-shrink: 0;
-      background: var(--surface-2);
-    }
-    .sheet-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .btn-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--ink);
-      font-size: 1.25rem;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
-    }
-
-    .sheet-scroll {
-      padding: 18px 20px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-    }
-
-    .sheet-head {
+    .menu-card-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
     }
-    .sheet-head h3 { font-size: 1.5rem; line-height: 1.12; margin-top: 2px; }
-    .sheet-price { font-size: 1.25rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
-    .sheet-desc { font-size: 0.82rem; color: var(--ink-sub); margin-top: -6px; }
 
-    .lbl {
-      display: block;
-      font-size: 0.71rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-sub);
-      margin-bottom: 7px;
+    .item-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
     }
 
-    .seg-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .seg-row.two { grid-template-columns: repeat(2, 1fr); }
-
-    .opt-tile {
-      min-height: 48px;
-      padding: 7px 6px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg);
-      font-family: inherit;
-      font-size: 0.81rem;
-      font-weight: 700;
-      color: var(--ink);
-      cursor: pointer;
-      text-align: center;
-    }
-    .opt-tile small {
-      display: block;
-      font-size: 0.69rem;
-      font-weight: 500;
-      color: var(--ink-sub);
-      margin-top: 2px;
-    }
-    .opt-tile.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent-dark);
+    .spice-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-warm);
+      color: var(--brand-orange-dark);
     }
 
-    .qty-box {
+    body.night-mode .spice-tag {
+      color: #FFB067;
+    }
+
+    .item-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .item-desc {
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .item-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 8px 12px;
+      padding-top: 10px;
+      border-top: 1.5px dashed rgba(30, 25, 21, 0.16);
+      gap: 12px;
     }
-    .qty-box span { font-size: 0.84rem; font-weight: 700; }
 
-    .stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 4px 6px;
+    body.night-mode .item-footer {
+      border-top-color: rgba(255, 248, 238, 0.15);
     }
-    .step-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: var(--surface-2);
-      color: var(--ink);
-      font-size: 1.15rem;
+
+    .item-price {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.32rem;
       font-weight: 700;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-    .step-btn:active { background: var(--espresso); color: #fff; }
-    .step-val { font-size: 0.95rem; font-weight: 700; min-width: 20px; text-align: center; }
-
-    .txt-input {
-      width: 100%;
-      height: 45px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg);
-      padding: 0 13px;
-      font-family: inherit;
-      font-size: 0.86rem;
-      color: var(--ink);
-      outline: none;
-    }
-    .txt-input:focus { border-color: var(--accent); background: #FFFFFF; }
-
-    .two-cols {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      color: var(--ink-dark);
     }
 
-    .sheet-foot {
-      padding: 12px 20px calc(14px + var(--safe-b));
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .btn-dark-full {
-      width: 100%;
-      height: 50px;
-      border: none;
-      border-radius: 999px;
-      background: var(--espresso);
-      color: #FFF9F2;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    .btn-wa-full {
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      height: 52px;
-      border: none;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #22C55E 0%, var(--wa) 100%);
+    /* Thumb-Friendly Stepper / Add Button */
+    .add-btn {
+      min-width: 106px;
+      height: 42px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-ink);
+      background: var(--brand-orange);
       color: #FFFFFF;
       font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 700;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-hard-sm);
+      transition: transform 0.15s ease;
+    }
+
+    .add-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      height: 42px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-ink);
+      background: var(--brand-green);
+      color: #FFFFFF;
+      overflow: hidden;
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    .qty-stepper button {
+      width: 38px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qty-stepper button:active {
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .qty-stepper span {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    /* Brand Pillars / Story & Press Card */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-hard);
+    }
+
+    .pillar-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-warm);
+      border: 2px solid var(--border-ink);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(22, 163, 74, 0.32);
+      font-size: 1.35rem;
+      margin-bottom: 12px;
     }
 
-    .bag-top {
-      padding: 18px 20px 14px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
+    .pillar-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 6px;
+    }
+
+    .pillar-card p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Location & Kiosk Vibe Section */
+    .kiosk-box {
+      background: var(--brand-green);
+      color: #FFFFFF;
+      border: 2.5px solid var(--border-ink);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 6px 6px 0 var(--border-ink);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
       align-items: center;
-      justify-content: space-between;
     }
-    .bag-top h3 { font-size: 1.5rem; font-weight: 700; }
 
-    .bag-row {
+    .kiosk-box h2 {
+      font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+      margin-bottom: 8px;
+    }
+
+    .kiosk-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+      margin: 14px 0 20px;
+      color: #E8F7EE;
+    }
+
+    .kiosk-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .kiosk-actions .btn {
+      flex: 1 1 170px;
+    }
+
+    /* Floating Bottom Thumb-Zone Cart Bar */
+    .floating-cart-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(130%);
+      width: calc(100% - 28px);
+      max-width: 540px;
+      z-index: 95;
+      background: #1E1915;
+      color: #FFFFFF;
+      border: 2.5px solid var(--brand-orange);
+      border-radius: 18px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-    }
-    .bag-row-details strong { display: block; font-size: 0.88rem; }
-    .bag-row-details span { display: block; font-size: 0.74rem; color: var(--ink-sub); margin-top: 2px; }
-
-    .mini-stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 3px 5px;
-    }
-    .mini-stepper button {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: none;
-      background: var(--surface-2);
-      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
     }
-    .mini-stepper span { font-size: 0.82rem; font-weight: 700; min-width: 16px; text-align: center; }
 
-    .toast {
-      position: fixed;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-90px);
-      background: var(--espresso);
-      color: #FFFFFF;
-      padding: 11px 18px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      z-index: 90;
-      transition: transform 0.28s var(--ease);
-      pointer-events: none;
+    .floating-cart-bar.visible {
+      transform: translateX(-50%) translateY(0);
     }
-    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .cart-bar-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-bar-count {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #FFB067;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .cart-bar-total {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.22rem;
+    }
+
+    .cart-bar-cta {
+      background: var(--brand-orange);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Bottom Sheet / Modal Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 12, 10, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) translateY(100%);
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      background: var(--bg-cream);
+      border-top: 3px solid var(--border-ink);
+      border-left: 2px solid var(--border-ink);
+      border-right: 2px solid var(--border-ink);
+      border-radius: 24px 24px 0 0;
+      z-index: 105;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .drawer-head {
+      padding: 16px 20px;
+      border-bottom: 2px solid var(--border-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-head h3 {
+      font-size: 1.3rem;
+    }
+
+    .close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--border-ink);
+      background: var(--bg-card);
+      color: var(--ink-dark);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1.5px solid rgba(30, 25, 21, 0.12);
+    }
+
+    .cart-row-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .cart-row-sub {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .order-options {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mode-toggle-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mode-btn {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 2px solid var(--border-ink);
+      background: var(--bg-card);
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--brand-green);
+      color: #FFFFFF;
+    }
+
+    .note-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border-ink);
+      background: var(--bg-card);
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .drawer-foot {
+      padding: 16px 20px 22px;
+      border-top: 2px solid var(--border-ink);
+      background: var(--bg-card);
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background: #25D366;
+      color: #0E2918;
+      font-size: 1rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 2px solid var(--border-ink);
+      padding: 32px 0 96px;
+      background: var(--bg-warm);
+      font-size: 0.86rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+      font-weight: 700;
+    }
+
+    .footer-links a {
+      color: var(--ink-dark);
+      text-decoration: none;
+    }
+
+    .concept-note {
+      padding-top: 14px;
+      border-top: 1.5px dashed rgba(30, 25, 21, 0.2);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Desktop Responsive Breakpoints */
+    @media (min-width: 768px) {
+      .desktop-nav {
+        display: flex;
+      }
+
+      .hero {
+        padding: 48px 0 58px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 40px;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .story-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .kiosk-box {
+        grid-template-columns: 1.3fr 0.7fr;
+        padding: 34px 36px;
+      }
+
+      .cart-drawer {
+        bottom: auto;
+        top: 50%;
+        transform: translate(-50%, -45%) scale(0.96);
+        opacity: 0;
+        pointer-events: none;
+        border-radius: 24px;
+        border-bottom: 3px solid var(--border-ink);
+      }
+
+      .cart-drawer.open {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .site-footer {
+        padding-bottom: 48px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
   </style>
 </head>
 <body>
 
-  <div class="top-note">
-    Interactive Digital Catalogue Concept • Crafted by <strong>NoahStudio</strong>
-  </div>
+  <!-- Top Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="JKT's Panwich Home">
+        <div class="brand-circle">
+          <span class="jkt">JKT's</span>
+          <span class="pw">PANWICH</span>
+        </div>
+        <div class="brand-text-wrap">
+          <span class="brand-title">JKT's Panwich<sup>™</sup></span>
+          <span class="brand-sub"><span class="veg-dot"></span> 100% Pure Veg • Pune</span>
+        </div>
+      </a>
 
-  <header class="wrap">
-    <a href="#" class="brand">
-      <div class="brand-emblem" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3c2.5 0 4.5 2 4.5 4.5 0 3.5-4.5 8.5-4.5 8.5S7.5 11 7.5 7.5C7.5 5 9.5 3 12 3z"/>
-          <path d="M9.5 6.5c1.5 1 3.5 1 5 0"/>
-          <line x1="12" y1="16" x2="12" y2="21"/>
-          <line x1="9" y1="21" x2="15" y2="21"/>
-        </svg>
-      </div>
-      <div class="brand-meta">
-        <h1>Crumb &amp; Whisk</h1>
-        <span>Artisan Bakery • Hadapsar &amp; Magarpatta, Pune</span>
-      </div>
-    </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="#menu">Menu</a>
+        <a href="#why-panwich">Why Panwich™</a>
+        <a href="#kiosk">Visit Kiosk</a>
+      </nav>
 
-    <div class="header-actions">
-      <button type="button" class="btn-icon-pill" id="shareBtn" aria-label="Share Catalogue">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-        <span>Share</span>
-      </button>
+      <div class="header-actions">
+        <button type="button" class="icon-pill-btn" id="vibeToggle" aria-label="Toggle Kiosk Day or Night Vibe">
+          <span id="vibeIcon">🌙</span>
+          <span id="vibeLabel">Night Vibe</span>
+        </button>
+        <button type="button" class="icon-pill-btn" id="headerCartBtn" aria-label="Open Order Cart">
+          <span>🛒</span>
+          <span id="headerCartCount">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <section class="wrap">
-    <div class="hero-banner">
-      <div>
-        <h2>Freshly baked cakes, brownies &amp; hampers—ordered in one tap.</h2>
-        <p>Select weight, quantity, and dietary preference across multiple items and send a structured order directly on WhatsApp.</p>
-        <div class="hero-btns">
-          <a href="#catalogueSection" class="btn-cream">Browse Catalogue ↓</a>
-          <a href="#eventsSection" class="btn-glass">Events &amp; Bulk Orders</a>
-        </div>
-      </div>
-
-      <div class="hero-kpis">
-        <div>
-          <strong>₹240+</strong>
-          <span>Treats &amp; Cakes</span>
-        </div>
-        <div>
-          <strong>320+</strong>
-          <span>Pune Orders</span>
-        </div>
-        <div>
-          <strong>20–150</strong>
-          <span>Event Catering</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Single Compact Rating + Progress Bar -->
-    <div class="rating-bar" aria-label="Customer Rating Summary">
-      <div class="rating-left">
-        <span class="rating-score">4.9</span>
-        <div class="rating-stars" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-      </div>
-
-      <div class="rating-progress-group">
-        <div class="progress-track" role="progressbar" aria-valuenow="96" aria-valuemin="0" aria-valuemax="100">
-          <div class="progress-fill"></div>
-        </div>
-        <span class="rating-caption">96% Repeat Customers (320+ Reviews)</span>
-      </div>
-    </div>
-  </section>
-
-  <div class="sticky-controls" id="catalogueSection">
-    <div class="wrap controls-stack">
-      <div class="search-row">
-        <div class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="searchInput" placeholder="Search truffle, tiramisu, brownies, hampers..." autocomplete="off" />
-        </div>
-      </div>
-
-      <div class="filter-rails">
-        <div class="rail" id="dietRail">
-          <button type="button" class="chip-diet active" data-diet="all">All</button>
-          <button type="button" class="chip-diet" data-diet="eggless"><span class="fssai-mark veg"></span>Eggless</button>
-          <button type="button" class="chip-diet" data-diet="egg"><span class="fssai-mark egg"></span>With Egg</button>
-        </div>
-
-        <div class="rail" id="catRail">
-          <button type="button" class="chip-cat active" data-cat="All">All Categories</button>
-          <button type="button" class="chip-cat" data-cat="Celebration Cakes">Celebration Cakes</button>
-          <button type="button" class="chip-cat" data-cat="Bento & Cupcakes">Bento &amp; Cupcakes</button>
-          <button type="button" class="chip-cat" data-cat="Brownies & Tubs">Brownies &amp; Tubs</button>
-          <button type="button" class="chip-cat" data-cat="Tea Cakes & Cookies">Tea Cakes &amp; Cookies</button>
-          <button type="button" class="chip-cat" data-cat="Festive Hampers">Festive Hampers</button>
-        </div>
-      </div>
+  <!-- Direct Order Value Banner -->
+  <div class="savings-strip">
+    <div class="container savings-inner">
+      <span>⚡ Order Direct on WhatsApp — Save ₹10 to ₹20 per Panwich vs. Delivery Apps</span>
+      <span>📍 Pashan–Sus Road, Pune • Open 10:30 AM – 10:00 PM</span>
     </div>
   </div>
 
-  <main class="wrap">
-    <div class="grid-header">
-      <h3 id="secTitle">Signature Catalogue</h3>
-      <span class="grid-count" id="secCount">11 items</span>
-    </div>
+  <!-- Hero Section -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge-row">
+            <span class="pill-tag veg"><span class="veg-dot"></span> 100% Pure Veg</span>
+            <span class="pill-tag">👩‍🍳 Woman-Led Brand</span>
+            <span class="pill-tag">📰 Featured in News</span>
+          </div>
 
-    <div class="catalog-grid" id="catalogGrid"></div>
+          <h1>Not a regular sandwich. It’s a <span class="highlight">Panwich™</span>.</h1>
+          <p class="hero-lead">
+            Slow-roasted fresh whole wheat bread packed with juicy baked veggies, molten cheese, and our original house-made sauces—served hot from our green kiosk in Pune.
+          </p>
 
-    <section class="bulk-card" id="eventsSection">
-      <div class="bulk-head">
-        <span>Events, Birthdays &amp; Corporate</span>
-        <h3>Bulk Party &amp; Gifting Packages</h3>
-        <p>Higher-volume custom orders for birthdays, engagements, and office gifting (20–150+ guests).</p>
-      </div>
+          <div class="hero-cta-group">
+            <a href="#menu" class="btn btn-orange">Explore Full Menu ↓</a>
+            <a href="https://maps.google.com/?q=JKT's+Panwich+Pashan+Sus+Road+Pune" target="_blank" rel="noopener" class="btn btn-cream">📍 Find Green Kiosk</a>
+          </div>
 
-      <div class="bulk-grid">
-        <article class="bulk-tile">
-          <div>
-            <h4>Birthday Celebration Table</h4>
-            <p>2kg Custom Theme Cake + 18 matching cupcakes + 12 brownie bites.</p>
+          <div class="trust-strip">
+            <span class="trust-item">⭐ <strong>4.3★</strong> Pune Rated</span>
+            <span class="trust-item">🔥 <strong>19.8K+</strong> IG Foodies</span>
+            <span class="trust-item">🌾 Fresh Whole Wheat Bread</span>
           </div>
-          <div class="bulk-tile-foot">
-            <strong>From ₹3,800</strong>
-            <a class="bulk-link" href="#" data-pkg="Birthday Celebration Table (2kg Theme Cake + 18 Cupcakes + 12 Brownies)">Enquire on WhatsApp →</a>
-          </div>
-        </article>
+        </div>
 
-        <article class="bulk-tile">
-          <div>
-            <h4>Tiered Engagement &amp; Wedding</h4>
-            <p>2-Tier or 3-Tier centerpiece cake with complimentary flavour tasting box.</p>
+        <!-- Interactive Hero Signature Card -->
+        <div class="hero-showcase">
+          <div class="showcase-top">
+            <span class="showcase-label">All-Time Superhit</span>
+            <span style="font-weight: 800; font-size: 0.9rem;">₹160</span>
           </div>
-          <div class="bulk-tile-foot">
-            <strong>From ₹5,500</strong>
-            <a class="bulk-link" href="#" data-pkg="Tiered Engagement / Wedding Cake (3kg+ with Tasting Box)">Enquire on WhatsApp →</a>
-          </div>
-        </article>
+          <div class="showcase-title">JKT'S CLASSIC PANWICH</div>
 
-        <article class="bulk-tile">
-          <div>
-            <h4>Corporate &amp; Return Gift Boxes</h4>
-            <p>Min. 15 boxes • Custom ribbon tag, brownies, tea loaves &amp; cookies.</p>
+          <!-- Custom Interactive Layered Panwich Illustration -->
+          <div class="panwich-stage" id="panwichStage" title="Tap to inspect the crunch layers">
+            <svg class="panwich-svg" viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Layered crispy slow-roasted Panwich illustration">
+              <!-- Plate shadow -->
+              <ellipse cx="160" cy="186" rx="122" ry="16" fill="#1E1915" fill-opacity="0.35"/>
+
+              <!-- Bottom Crispy Roasted Bread -->
+              <g class="layer-bot">
+                <path d="M48 144L160 116L272 144L262 166L160 184L58 166L48 144Z" fill="#9C5421" stroke="#1E1915" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M56 144L160 120L264 144L160 166L56 144Z" fill="#C97636" stroke="#1E1915" stroke-width="2.5"/>
+              </g>
+
+              <!-- Middle Fillings: Veggies, House Sauce & Molten Cheese -->
+              <g class="layer-mid">
+                <!-- Fresh Greens -->
+                <path d="M56 132C72 122 92 138 112 128C132 118 152 136 172 126C192 116 214 136 234 126C250 118 262 128 266 134L160 156L56 132Z" fill="#239B56" stroke="#1E1915" stroke-width="3"/>
+                <!-- Juicy Tomatoes -->
+                <ellipse cx="110" cy="126" rx="24" ry="8" fill="#E63946" stroke="#1E1915" stroke-width="2.5"/>
+                <ellipse cx="208" cy="126" rx="24" ry="8" fill="#E63946" stroke="#1E1915" stroke-width="2.5"/>
+                <!-- Molten Cheddar Drip -->
+                <path d="M62 118L160 96L258 118L244 132C236 138 232 152 224 152C216 152 214 136 204 136C192 136 188 158 178 158C168 158 166 138 156 138C144 138 140 162 130 162C120 162 118 140 106 140C94 140 88 150 80 146L62 118Z" fill="#FFB703" stroke="#1E1915" stroke-width="3" stroke-linejoin="round"/>
+              </g>
+
+              <!-- Top Slow-Roasted Golden Crust -->
+              <g class="layer-top">
+                <path d="M46 92L160 54L274 92L266 112L160 134L54 112L46 92Z" fill="#8C4719" stroke="#1E1915" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M54 90L160 56L266 90L160 116L54 90Z" fill="#B86628" stroke="#1E1915" stroke-width="2.5"/>
+                <!-- Grill Marks -->
+                <line x1="115" y1="74" x2="152" y2="104" stroke="#6E340E" stroke-width="4" stroke-linecap="round"/>
+                <line x1="145" y1="66" x2="184" y2="98" stroke="#6E340E" stroke-width="4" stroke-linecap="round"/>
+                <line x1="175" y1="64" x2="212" y2="92" stroke="#6E340E" stroke-width="4" stroke-linecap="round"/>
+              </g>
+            </svg>
           </div>
-          <div class="bulk-tile-foot">
-            <strong>₹320 / box</strong>
-            <a class="bulk-link" href="#" data-pkg="Corporate / Event Return Gift Boxes (Bulk 15+ Boxes)">Bulk Quote →</a>
+
+          <div class="showcase-footer">
+            <span class="crunch-hint" id="crunchText">👆 Tap Panwich to peek inside</span>
+            <button type="button" class="add-btn" style="height: 36px; min-width: 92px; font-size: 0.8rem;" onclick="addToCart('classic')">+ Add ₹160</button>
           </div>
-        </article>
+        </div>
       </div>
     </section>
 
-    <!-- Compact App-Like Catalogue Colophon -->
-    <footer class="catalogue-colophon">
-      <div class="colophon-left">
-        <span class="fssai-chip">FSSAI Reg. Demo</span>
-        <span>Pickup: Hadapsar • Delivery: Pune-wide</span>
+    <!-- Full Interactive Menu Section -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Freshly Slow-Roasted To Order</span>
+          <h2 class="section-title">The JKT's Panwich™ Menu</h2>
+        </div>
+
+        <!-- Sticky Thumb-Friendly Category Tabs -->
+        <div class="filter-bar-wrap">
+          <div class="filter-scroll" role="tablist" aria-label="Menu Categories">
+            <button type="button" class="cat-pill active" data-cat="all">All Items (24)</button>
+            <button type="button" class="cat-pill" data-cat="panwiches">🥪 Panwiches (8)</button>
+            <button type="button" class="cat-pill" data-cat="combos">🔥 Classic Combos (4)</button>
+            <button type="button" class="cat-pill" data-cat="munchies">🍟 Munchies (2)</button>
+            <button type="button" class="cat-pill" data-cat="hot">☕ Hot Beverages (9)</button>
+            <button type="button" class="cat-pill" data-cat="cold">🧊 Cold Beverages (2)</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Menu Grid -->
+        <div class="menu-grid" id="menuGrid"></div>
       </div>
-      <div class="colophon-right">
-        <span>Digital Catalogue by <a href="https://imvicky2115.github.io/MyNewPortfolio/" target="_blank" rel="noopener">NoahStudio</a></span>
+    </section>
+
+    <!-- Brand Pillars & Social Proof -->
+    <section class="section" id="why-panwich" style="padding-top: 10px;">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">What Makes Us Different</span>
+          <h2 class="section-title">Crafted in Pune, Loved Across IG</h2>
+        </div>
+
+        <div class="story-grid">
+          <article class="pillar-card">
+            <div class="pillar-icon">🌾</div>
+            <h3>Slow-Roasted Crunch</h3>
+            <p>Never soggy. Every Panwich™ is slow-roasted on fresh whole wheat bread for an audible, golden crunch.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon">🫙</div>
+            <h3>House-Made Sauces</h3>
+            <p>From burnt garlic tomato & mint to fiery gochujang and pesto chili—every sauce is crafted in-house.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon">👩‍🍳</div>
+            <h3>Woman-Led & Pure Veg</h3>
+            <p>Proudly 100% vegetarian kitchen built from scratch in Pune and featured across local food media.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon">🎉</div>
+            <h3>Bulk & Party Boxes</h3>
+            <p>Planning a Pune office lunch, college fest, or house party? Build your box and ping us directly on WhatsApp.</p>
+          </article>
+        </div>
       </div>
-    </footer>
+    </section>
+
+    <!-- Visit the Green Kiosk CTA Card -->
+    <section class="section" id="kiosk" style="padding-top: 10px;">
+      <div class="container">
+        <div class="kiosk-box">
+          <div>
+            <span class="pill-tag" style="background: #FFD166; color: #1E1915; margin-bottom: 12px;">📍 Pune Flagship Kiosk</span>
+            <h2>Pull up a bright orange chair under the fairy lights.</h2>
+            <div class="kiosk-meta">
+              <span><strong>Address:</strong> Shop 12, Serial 140/2, Orange Life, Near Saraswat Bank, Pashan–Sus Road, Pashan, Pune 411021</span>
+              <span><strong>Hours:</strong> Daily, 10:30 AM – 10:00 PM</span>
+              <span><strong>Direct Order Line:</strong> +91 70580 42732</span>
+            </div>
+            <div class="kiosk-actions">
+              <a href="https://maps.google.com/?q=JKT's+Panwich+Pashan+Sus+Road+Pune" target="_blank" rel="noopener" class="btn btn-orange">Get Google Maps Directions</a>
+              <a href="tel:+917058042732" class="btn btn-cream">📞 Call Kiosk</a>
+            </div>
+          </div>
+
+          <!-- Stylized Kiosk Illustration Card -->
+          <div style="background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.35); border-radius: 18px; padding: 18px; text-align: center;">
+            <div style="font-size: 2.6rem; margin-bottom: 6px;">🟩🪑✨</div>
+            <div class="font-display" style="font-size: 1.25rem; margin-bottom: 4px;">The Iconic Green Container</div>
+            <p style="font-size: 0.84rem; color: #E8F7EE;">Dine outdoors under the trees by day or under warm string lights by night. Toggle <strong>Night Vibe</strong> in the top bar to preview!</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Floating Order Bag Dock -->
-  <div class="bag-dock">
-    <div class="dock-label" id="dockInfo">Your Order Bag is <strong>empty</strong></div>
-    <button type="button" class="dock-btn" id="openBagBtn">View Bag (0)</button>
-  </div>
-
-  <!-- Product Customizer Sheet -->
-  <div class="overlay" id="itemOverlay" role="dialog" aria-modal="true">
-    <div class="sheet">
-      <div class="sheet-banner">
-        <img src="" alt="" id="mImg" />
-        <button type="button" class="btn-close" id="closeItemBtn" aria-label="Close">×</button>
-      </div>
-
-      <div class="sheet-scroll">
-        <div class="sheet-head">
-          <div>
-            <span class="card-kicker" id="mCat"></span>
-            <h3 id="mTitle"></h3>
-          </div>
-          <div class="sheet-price" id="mUnitPrice">₹650</div>
-        </div>
-        <p class="sheet-desc" id="mDesc"></p>
-
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
         <div>
-          <label class="lbl">Select Weight / Pack Size</label>
-          <div class="seg-row" id="mVariants"></div>
+          <strong class="font-display" style="font-size: 1.2rem;">JKT's Panwich™</strong>
+          <p style="color: var(--ink-muted); font-size: 0.84rem;">Super crispy & flavorful version of sandwich • Pashan, Pune</p>
         </div>
-
-        <div>
-          <label class="lbl">Dietary Preference</label>
-          <div class="seg-row two" id="mDiets">
-            <button type="button" class="opt-tile selected" data-diet="100% Eggless">100% Eggless<small>Pure Veg</small></button>
-            <button type="button" class="opt-tile" data-diet="Classic (With Egg)">Classic (With Egg)<small>Contains Egg</small></button>
-          </div>
-        </div>
-
-        <div>
-          <label class="lbl">Quantity</label>
-          <div class="qty-box">
-            <span>Number of Packs / Cakes</span>
-            <div class="stepper">
-              <button type="button" class="step-btn" id="qtyMinus" aria-label="Decrease quantity">−</button>
-              <span class="step-val" id="qtyDisplay">1</span>
-              <button type="button" class="step-btn" id="qtyPlus" aria-label="Increase quantity">+</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Shown ONLY for Cakes & Bentos -->
-        <div id="cakeMsgBlock">
-          <label class="lbl" for="mNoteInput">Message on Cake (Optional)</label>
-          <input type="text" id="mNoteInput" class="txt-input" maxlength="45" placeholder="e.g. Happy Birthday Ananya!" />
+        <div class="footer-links">
+          <a href="#menu">Menu</a>
+          <a href="https://www.instagram.com/jktspanwich/" target="_blank" rel="noopener">Instagram (@jktspanwich)</a>
+          <a href="https://wa.me/917058042732" target="_blank" rel="noopener">WhatsApp Order</a>
         </div>
       </div>
 
-      <div class="sheet-foot">
-        <button type="button" class="btn-dark-full" id="confirmAddBtn">
-          <span>+ Add <span id="ctaQty">1</span> to Order Bag</span> • <span id="ctaSubtotal">₹650</span>
-        </button>
+      <div class="concept-note">
+        <span>🌱 100% Pure Veg Kitchen • Original Recipes</span>
+        <span>Interactive Concept Prototype designed by <strong>NoahStudio</strong></span>
       </div>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom Thumb-Zone Cart Bar -->
+  <div class="floating-cart-bar" id="floatingCartBar" role="button" tabindex="0" aria-label="View your order cart">
+    <div class="cart-bar-info">
+      <span class="cart-bar-count" id="barItemCount">0 Items Added</span>
+      <span class="cart-bar-total" id="barTotalPrice">₹0</span>
+    </div>
+    <div class="cart-bar-cta">
+      <span>Review & WhatsApp</span>
+      <span>→</span>
     </div>
   </div>
 
-  <!-- Order Bag Checkout Sheet -->
-  <div class="overlay" id="bagOverlay" role="dialog" aria-modal="true">
-    <div class="sheet">
-      <div class="bag-top">
-        <h3>Your Order Bag</h3>
-        <button type="button" class="btn-icon-pill" id="closeBagBtn" style="height: 36px; padding: 0 13px;">Close</button>
-      </div>
+  <!-- Cart Drawer Modal -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Your Panwich Order">
+    <div class="drawer-head">
+      <h3>Your Panwich™ Order</h3>
+      <button type="button" class="close-btn" id="closeDrawerBtn" aria-label="Close Cart">✕</button>
+    </div>
 
-      <div class="sheet-scroll">
-        <div id="bagList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+    <div class="drawer-body">
+      <div id="cartItemsList"></div>
 
-        <div class="two-cols">
-          <div>
-            <label class="lbl" for="bagDate">Required Date</label>
-            <input type="date" id="bagDate" class="txt-input" />
-          </div>
-          <div>
-            <label class="lbl" for="bagMode">Fulfilment</label>
-            <select id="bagMode" class="txt-input">
-              <option value="Self Pickup (Hadapsar)">Pickup (Hadapsar)</option>
-              <option value="Pune Delivery (Magarpatta / Kharadi)">Local Delivery</option>
-              <option value="Pune-Wide Porter Delivery">Pune-Wide Delivery</option>
-            </select>
+      <div class="order-options" id="orderOptionsWrap">
+        <div>
+          <label style="display:block; font-size:0.8rem; font-weight:800; margin-bottom:6px;">Order Type</label>
+          <div class="mode-toggle-group">
+            <button type="button" class="mode-btn active" data-mode="Kiosk Pickup">🛍️ Kiosk Pickup</button>
+            <button type="button" class="mode-btn" data-mode="Dine-In (Garden)">🪑 Dine-In</button>
           </div>
         </div>
-      </div>
 
-      <div class="sheet-foot">
-        <button type="button" class="btn-wa-full" id="sendWaBtn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.82 2.01.89 2.16.07.15.12.32.02.51-.1.19-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.74-.86.94-1.15.2-.29.4-.24.67-.14.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
-          <span>Send Order on WhatsApp</span> • <span id="bagGrandTotal">₹0</span>
-        </button>
+        <div>
+          <label for="orderNote" style="display:block; font-size:0.8rem; font-weight:800; margin-bottom:6px;">Kitchen Note (Optional)</label>
+          <input type="text" id="orderNote" class="note-input" placeholder="e.g., Extra spicy, less mayo, cut into 4 pieces..." />
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="toast" id="toast">Added to your Order Bag!</div>
+    <div class="drawer-foot" id="drawerFoot">
+      <div class="total-line">
+        <span>Total Payable at Kiosk</span>
+        <span class="font-display" style="font-size: 1.4rem; color: var(--brand-orange);" id="drawerTotal">₹0</span>
+      </div>
+      <button type="button" class="btn btn-whatsapp" id="sendWhatsAppBtn">
+        <span>💬 Send Order on WhatsApp</span>
+      </button>
+    </div>
+  </aside>
 
   <script>
-    const BAKER_PHONE = "918788337049";
-    const BRAND_NAME = "Crumb & Whisk";
+    // Complete JKT's Panwich Menu Data
+    const MENU_ITEMS = [
+      // Panwiches
+      {
+        id: 'classic',
+        cat: 'panwiches',
+        name: "JKT's Classic Panwich",
+        price: 160,
+        badge: '⭐ Bestseller',
+        desc: 'All-time superhit! Veggies dripping with juice, mouth-filling melted cheese, flavorful herbs, and a kick of chili sauce sandwiched between crispy slow-roasted breads.'
+      },
+      {
+        id: 'tomatina',
+        cat: 'panwiches',
+        name: 'Tomatina Panwich',
+        price: 180,
+        badge: '🍅 Tangy Twist',
+        desc: 'Signature burnt garlic tomato sauce, refreshing hint of mint, rich baked mushrooms, juicy veggies, aromatic herbs, and a burst of cheese between crispy slow-roasted breads.'
+      },
+      {
+        id: 'mash',
+        cat: 'panwiches',
+        name: 'Oh My Mash Panwich',
+        price: 190,
+        badge: '🌶️ Jalapeño Kick',
+        desc: 'Signature silky smooth potato mash, punchy jalapeños, veggies bursting with juice, flavorful herbs, minty sauce, and flowy cheese sandwiched between crispy slow-roasted breads.'
+      },
+      {
+        id: 'pesto',
+        cat: 'panwiches',
+        name: 'Effin Pesto Panwich',
+        price: 200,
+        badge: '🌿 Bold Herb',
+        desc: 'Signature pesto chili sauce, caramelized veggies, rich melted cheese, and bold herbs between crispy slow-roasted breads.'
+      },
+      {
+        id: 'kpanwich',
+        cat: 'panwiches',
+        name: 'K Panwich',
+        price: 210,
+        badge: '🔥 Korean Umami',
+        desc: 'Hot-n-tangy gochujang sauce, juicy baked veggies, hint of mayo, and flavorful herbs bound with melted cheese, stuffed between crispy slow-roasted breads.'
+      },
+      {
+        id: 'coldwich',
+        cat: 'panwiches',
+        name: 'Classic Coldwich',
+        price: 150,
+        badge: '❄️ Chilled Classic',
+        desc: "The JKT's Classic Panwich, just not roasted—fresh, crisp, and loaded with house-made sauces."
+      },
+      {
+        id: 'butter',
+        cat: 'panwiches',
+        name: 'Butter Panwich',
+        price: 100,
+        badge: '🥜 Creamy',
+        desc: 'Rich, creamy peanut butter spread toasted to golden perfection on fresh whole wheat bread.'
+      },
+      {
+        id: 'nutella',
+        cat: 'panwiches',
+        name: 'Nutella Panwich',
+        price: 140,
+        badge: '🍫 Sweet Treat',
+        desc: 'Warm, crispy slow-roasted whole wheat bread generously loaded with melted hazelnut Nutella.'
+      },
 
-    // hasCakeMessage: true ONLY for cakes/bentos where piped text applies
-    const CATALOG = [
+      // Classic Combos
       {
-        id: 1,
-        name: "Belgian Dark Chocolate Truffle",
-        category: "Celebration Cakes",
-        tag: "Bestseller",
-        accentTag: false,
-        dietMode: "both",
-        hasCakeMessage: true,
-        desc: "Moist dark cocoa sponge layered with 54% couverture chocolate ganache and silky truffle glaze.",
-        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80",
-        variants: [
-          { label: "500g", sub: "Serves 4–6", price: 650 },
-          { label: "1 kg", sub: "Serves 10–12", price: 1200 },
-          { label: "2 kg", sub: "Party Size", price: 2300 }
-        ]
+        id: 'combo-tomatina',
+        cat: 'combos',
+        name: "JKT's Classic + Tomatina",
+        price: 330,
+        badge: 'Combo Saver',
+        desc: 'Two full Panwiches: our signature Classic paired with the tangy burnt-garlic Tomatina.'
       },
       {
-        id: 2,
-        name: "Classic Italian Tiramisu Gateau",
-        category: "Celebration Cakes",
-        tag: "Chef Signature",
-        accentTag: false,
-        dietMode: "egg",
-        hasCakeMessage: true,
-        desc: "Authentic espresso-soaked sponge layered with rich egg-yolk mascarpone cream and Dutch cocoa.",
-        image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80",
-        variants: [
-          { label: "500g", sub: "Serves 4–6", price: 820 },
-          { label: "1 kg", sub: "Serves 10–12", price: 1550 }
-        ]
+        id: 'combo-mash',
+        cat: 'combos',
+        name: "JKT's Classic + Oh My Mash",
+        price: 340,
+        badge: 'Combo Saver',
+        desc: 'Two full Panwiches: Classic superhit paired with creamy jalapeño Oh My Mash.'
       },
       {
-        id: 3,
-        name: "Rose & Pistachio Rasmalai",
-        category: "Celebration Cakes",
-        tag: "Pune Favourite",
-        accentTag: false,
-        dietMode: "eggless",
-        hasCakeMessage: true,
-        desc: "Cardamom vanilla sponge soaked in saffron milk, topped with soft rasmalai and roasted pistachios.",
-        image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80",
-        variants: [
-          { label: "500g", sub: "Serves 4–6", price: 750 },
-          { label: "1 kg", sub: "Serves 10–12", price: 1400 },
-          { label: "2 kg", sub: "Party Size", price: 2700 }
-        ]
+        id: 'combo-pesto',
+        cat: 'combos',
+        name: "JKT's Classic + Effin Pesto",
+        price: 350,
+        badge: 'Combo Saver',
+        desc: 'Two full Panwiches: Classic superhit paired with our aromatic Effin Pesto.'
       },
       {
-        id: 4,
-        name: "Basque Burnt Cheesecake",
-        category: "Celebration Cakes",
-        tag: "Rich & Creamy",
-        accentTag: false,
-        dietMode: "egg",
-        hasCakeMessage: false,
-        desc: "Caramelized crustless Spanish cheesecake with a velvety, custard-like cream cheese center.",
-        image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80",
-        variants: [
-          { label: "550g", sub: "Serves 5–6", price: 890 },
-          { label: "1.1 kg", sub: "Serves 10–12", price: 1680 }
-        ]
+        id: 'combo-k',
+        cat: 'combos',
+        name: "JKT's Classic + K Panwich",
+        price: 360,
+        badge: 'Combo Saver',
+        desc: 'Two full Panwiches: Classic superhit paired with fiery gochujang K Panwich.'
+      },
+
+      // Munchies
+      {
+        id: 'fries-classic',
+        cat: 'munchies',
+        name: 'Classic Salted Fries',
+        price: 100,
+        badge: 'Crispy Side',
+        desc: 'Golden, crunchy potato fries lightly seasoned with sea salt.'
       },
       {
-        id: 5,
-        name: "Korean Pastel Bento Cake",
-        category: "Bento & Cupcakes",
-        tag: "Mini Cake",
-        accentTag: false,
-        dietMode: "both",
-        hasCakeMessage: true,
-        desc: "Minimalist 4-inch lunchbox cake with custom piping. Pick chocolate, berry, or biscoff flavour.",
-        image: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=800&q=80",
-        variants: [
-          { label: "300g Bento", sub: "Serves 2", price: 380 },
-          { label: "Bento + 2 Cupcakes", sub: "Combo Box", price: 580 }
-        ]
+        id: 'fries-peri',
+        cat: 'munchies',
+        name: 'Peri Peri Fries',
+        price: 120,
+        badge: '🌶️ Spicy Side',
+        desc: 'Crispy fries tossed in bold, tangy peri-peri spice blend.'
       },
-      {
-        id: 6,
-        name: "Swirled Gourmet Cupcake Box",
-        category: "Bento & Cupcakes",
-        tag: "Party Hit",
-        accentTag: false,
-        dietMode: "both",
-        hasCakeMessage: false,
-        desc: "Assorted Belgian chocolate, Madagascar vanilla bean, and red velvet cupcakes with silky buttercream.",
-        image: "https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=800&q=80",
-        variants: [
-          { label: "Box of 4", sub: "4 Cupcakes", price: 360 },
-          { label: "Box of 6", sub: "6 Cupcakes", price: 520 },
-          { label: "Box of 12", sub: "Party Dozen", price: 990 }
-        ]
-      },
-      {
-        id: 7,
-        name: "Fudgy Nutella Brownie Box",
-        category: "Brownies & Tubs",
-        tag: "Bestseller Add-On",
-        accentTag: false,
-        dietMode: "both",
-        hasCakeMessage: false,
-        desc: "Crinkle-top dark chocolate brownies swirled with roasted hazelnut Nutella and sea salt flakes.",
-        image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",
-        variants: [
-          { label: "Box of 4", sub: "4 Pieces", price: 420 },
-          { label: "Box of 6", sub: "6 Pieces", price: 600 },
-          { label: "Party Slab", sub: "12 Pieces", price: 1150 }
-        ]
-      },
-      {
-        id: 8,
-        name: "Matilda Chocolate Fudge Tub",
-        category: "Brownies & Tubs",
-        tag: "Trending",
-        accentTag: false,
-        dietMode: "eggless",
-        hasCakeMessage: false,
-        desc: "Ultra-moist dark chocolate sponge drenched in warm milk-chocolate fudge sauce inside a reusable tub.",
-        image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80",
-        variants: [
-          { label: "250ml Tub", sub: "Single Pack", price: 260 },
-          { label: "500ml Tub", sub: "Share Pack", price: 490 }
-        ]
-      },
-      {
-        id: 9,
-        name: "Spiced Banana Walnut Tea Loaf",
-        category: "Tea Cakes & Cookies",
-        tag: "Chai Pairing",
-        accentTag: false,
-        dietMode: "eggless",
-        hasCakeMessage: false,
-        desc: "Caramelized ripe banana loaf studded with toasted Kashmiri walnuts, cinnamon, and brown butter.",
-        image: "https://images.unsplash.com/photo-1605286978633-2dec93ff88a2?auto=format&fit=crop&w=800&q=80",
-        variants: [
-          { label: "350g Loaf", sub: "8 Slices", price: 340 },
-          { label: "650g Loaf", sub: "14 Slices", price: 620 }
-        ]
-      },
-      {
-        id: 10,
-        name: "Chunky Choc-Chip Brookie Tin",
-        category: "Tea Cakes & Cookies",
-        tag: "Fresh Batch",
-        accentTag: false,
-        dietMode: "both",
-        hasCakeMessage: false,
-        desc: "Soft-centered brown-butter cookies loaded with 60% dark chocolate chunks and roasted almonds.",
-        image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80",
-        variants: [
-          { label: "Pack of 4", sub: "Large Cookies", price: 240 },
-          { label: "Gift Tin (8)", sub: "8 Cookies", price: 460 }
-        ]
-      },
-      {
-        id: 11,
-        name: "Spiced Christmas Plum Cake",
-        category: "Festive Hampers",
-        tag: "Festive Drop",
-        accentTag: true,
-        dietMode: "both",
-        hasCakeMessage: false,
-        desc: "Rich dark fruit cake loaded with candied orange peel, cranberries, cashews, and warm winter spices.",
-        image: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=800&q=80",
-        variants: [
-          { label: "450g Loaf", sub: "Gift Tin", price: 590 },
-          { label: "900g Round", sub: "Family Pack", price: 1120 }
-        ]
-      }
+
+      // Hot Beverages
+      { id: 'tea', cat: 'hot', name: 'Tea', price: 50, badge: 'Hot Sip', desc: 'Freshly brewed classic Indian chai.' },
+      { id: 'black-tea', cat: 'hot', name: 'Black Tea', price: 50, badge: 'Hot Sip', desc: 'Light, aromatic brewed black tea.' },
+      { id: 'green-tea', cat: 'hot', name: 'Green Tea', price: 50, badge: 'Hot Sip', desc: 'Soothing, antioxidant-rich hot green tea.' },
+      { id: 'nescafe', cat: 'hot', name: 'Nescafe', price: 60, badge: 'Hot Sip', desc: 'Classic frothy hot Nescafe coffee.' },
+      { id: 'black-coffee', cat: 'hot', name: 'Black Coffee', price: 60, badge: 'Hot Sip', desc: 'Bold, pure hot black coffee.' },
+      { id: 'flav-black-coffee', cat: 'hot', name: 'Flavored Black Coffee (French Vanilla / Hazelnut)', price: 65, badge: 'Aromatic', desc: 'Black coffee infused with your choice of French Vanilla or Hazelnut notes.' },
+      { id: 'hazelnut-coffee', cat: 'hot', name: 'Hazelnut Hot Coffee', price: 75, badge: 'Popular', desc: 'Creamy hot coffee blended with rich roasted hazelnut flavor.' },
+      { id: 'vanilla-coffee', cat: 'hot', name: 'French Vanilla Hot Coffee', price: 75, badge: 'Popular', desc: 'Smooth, velvety hot coffee with sweet French vanilla aroma.' },
+      { id: 'hot-choc', cat: 'hot', name: 'Hot Chocolate', price: 90, badge: 'Rich & Cozy', desc: 'Thick, indulgent hot cocoa—pairs great with a Classic Panwich.' },
+
+      // Cold Beverages
+      { id: 'iced-tea', cat: 'cold', name: 'Lemon Iced Tea', price: 80, badge: 'Chilled', desc: 'Refreshing citrus-infused iced tea served cold.' },
+      { id: 'cold-coffee', cat: 'cold', name: 'Cold Coffee', price: 90, badge: 'Chilled Favorite', desc: 'Thick, blended creamy cold coffee.' }
     ];
 
-    let activeCat = "All";
-    let activeDiet = "all";
-    let query = "";
-    let currentItem = null;
-    let variantIdx = 0;
-    let dietChoice = "100% Eggless";
-    let qty = 1;
-    let bag = [];
+    // State
+    const cart = {};
+    let activeCategory = 'all';
+    let orderMode = 'Kiosk Pickup';
 
-    const catalogGrid = document.getElementById("catalogGrid");
-    const secTitle = document.getElementById("secTitle");
-    const secCount = document.getElementById("secCount");
-    const searchInput = document.getElementById("searchInput");
-    const dietRail = document.getElementById("dietRail");
-    const catRail = document.getElementById("catRail");
+    // DOM Elements
+    const menuGrid = document.getElementById('menuGrid');
+    const floatingCartBar = document.getElementById('floatingCartBar');
+    const barItemCount = document.getElementById('barItemCount');
+    const barTotalPrice = document.getElementById('barTotalPrice');
+    const headerCartCount = document.getElementById('headerCartCount');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const cartItemsList = document.getElementById('cartItemsList');
+    const drawerTotal = document.getElementById('drawerTotal');
+    const orderOptionsWrap = document.getElementById('orderOptionsWrap');
+    const drawerFoot = document.getElementById('drawerFoot');
 
-    const itemOverlay = document.getElementById("itemOverlay");
-    const mImg = document.getElementById("mImg");
-    const mCat = document.getElementById("mCat");
-    const mTitle = document.getElementById("mTitle");
-    const mUnitPrice = document.getElementById("mUnitPrice");
-    const mDesc = document.getElementById("mDesc");
-    const mVariants = document.getElementById("mVariants");
-    const mDiets = document.getElementById("mDiets");
-    const cakeMsgBlock = document.getElementById("cakeMsgBlock");
-    const mNoteInput = document.getElementById("mNoteInput");
-    const qtyDisplay = document.getElementById("qtyDisplay");
-    const ctaQty = document.getElementById("ctaQty");
-    const ctaSubtotal = document.getElementById("ctaSubtotal");
+    // Render Menu Cards
+    function renderMenu() {
+      const filtered = activeCategory === 'all'
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter(item => item.cat === activeCategory);
 
-    const bagOverlay = document.getElementById("bagOverlay");
-    const bagList = document.getElementById("bagList");
-    const bagGrandTotal = document.getElementById("bagGrandTotal");
-    const bagDate = document.getElementById("bagDate");
-    const bagMode = document.getElementById("bagMode");
-    const dockInfo = document.getElementById("dockInfo");
-    const openBagBtn = document.getElementById("openBagBtn");
-
-    const tmr = new Date();
-    tmr.setDate(tmr.getDate() + 1);
-    bagDate.value = tmr.toISOString().split("T")[0];
-    bagDate.min = new Date().toISOString().split("T")[0];
-
-    document.querySelectorAll("[data-pkg]").forEach((el) => {
-      el.href = `https://wa.me/${BAKER_PHONE}?text=${encodeURIComponent(
-        `Hi ${BRAND_NAME}! I'd like to enquire about a Bulk / Event Order:\n\n• *Package:* ${el.dataset.pkg}\n• *Event Date:* \n• *Guest Count:* \n• *Eggless / With Egg:* \n\nPlease share availability & pricing!`
-      )}`;
-      el.target = "_blank";
-      el.rel = "noopener";
-    });
-
-    function symbolsHTML(mode) {
-      if (mode === "eggless") {
-        return `<span class="card-symbols" title="100% Eggless"><span class="fssai-mark veg"></span></span>`;
-      }
-      if (mode === "egg") {
-        return `<span class="card-symbols" title="Contains Egg"><span class="fssai-mark egg"></span></span>`;
-      }
-      return `<span class="card-symbols" title="Available in Eggless & With Egg"><span class="fssai-mark veg"></span><span class="fssai-mark egg"></span></span>`;
-    }
-
-    function renderCards() {
-      const q = query.trim().toLowerCase();
-      const filtered = CATALOG.filter((p) => {
-        const catOk = activeCat === "All" || p.category === activeCat;
-        const dietOk =
-          activeDiet === "all" ||
-          (activeDiet === "eggless" && (p.dietMode === "eggless" || p.dietMode === "both")) ||
-          (activeDiet === "egg" && (p.dietMode === "egg" || p.dietMode === "both"));
-        const textOk = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
-        return catOk && dietOk && textOk;
-      });
-
-      secTitle.textContent = activeCat === "All" ? "Signature Catalogue" : activeCat;
-      secCount.textContent = `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`;
-
-      if (!filtered.length) {
-        catalogGrid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:44px 16px; background:var(--surface); border-radius:22px; border:1px dashed var(--border-strong);"><strong>No matching items found</strong><p style="font-size:0.84rem; color:var(--ink-sub); margin-top:4px;">Try another keyword or clear your active filter.</p></div>`;
-        return;
-      }
-
-      catalogGrid.innerHTML = filtered.map((p) => {
-        const base = p.variants[0];
+      menuGrid.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
         return `
-          <article class="card" data-id="${p.id}">
-            <div class="card-img">
-              <img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async" />
-              <span class="card-badge ${p.accentTag ? "accent" : ""}">${p.tag}</span>
-              ${symbolsHTML(p.dietMode)}
+          <article class="menu-card">
+            <div>
+              <div class="item-badges">
+                <span class="veg-dot" title="100% Pure Veg"></span>
+                <span class="spice-tag">${item.badge}</span>
+              </div>
+              <h3 class="item-name">${item.name}</h3>
+              <p class="item-desc">${item.desc}</p>
             </div>
-            <div class="card-content">
-              <div>
-                <div class="card-kicker">${p.category}</div>
-                <h4 class="card-title">${p.name}</h4>
-                <p class="card-desc">${p.desc}</p>
-              </div>
-              <div class="card-bottom">
-                <div class="price-wrap">
-                  <small>From ${base.label}</small>
-                  <strong>₹${base.price}</strong>
-                </div>
-                <button type="button" class="btn-select">Select +</button>
-              </div>
+            <div class="item-footer">
+              <span class="item-price">₹${item.price}</span>
+              ${qty === 0
+                ? `<button type="button" class="add-btn" onclick="addToCart('${item.id}')">+ Add</button>`
+                : `<div class="qty-stepper">
+                    <button type="button" aria-label="Decrease quantity" onclick="updateQty('${item.id}', -1)">−</button>
+                    <span>${qty}</span>
+                    <button type="button" aria-label="Increase quantity" onclick="updateQty('${item.id}', 1)">+</button>
+                  </div>`
+              }
             </div>
           </article>
         `;
-      }).join("");
+      }).join('');
     }
 
-    function openItemModal(id) {
-      currentItem = CATALOG.find((x) => x.id === id);
-      if (!currentItem) return;
+    // Cart Operations
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      syncUI();
+    }
 
-      variantIdx = 0;
-      qty = 1;
-      mNoteInput.value = "";
+    function updateQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id] += delta;
+      if (cart[id] <= 0) delete cart[id];
+      syncUI();
+    }
 
-      // Hide Cake Message input for non-cake items (brownies, cookies, tubs, loaves)
-      cakeMsgBlock.style.display = currentItem.hasCakeMessage ? "block" : "none";
+    function syncUI() {
+      renderMenu();
+      renderCartDrawer();
 
-      mImg.src = currentItem.image;
-      mImg.alt = currentItem.name;
-      mCat.textContent = currentItem.category;
-      mTitle.textContent = currentItem.name;
-      mDesc.textContent = currentItem.desc;
+      let totalItems = 0;
+      let totalAmount = 0;
 
-      mVariants.className = `seg-row ${currentItem.variants.length === 2 ? "two" : ""}`;
-      mVariants.innerHTML = currentItem.variants.map((v, idx) => `
-        <button type="button" class="opt-tile ${idx === 0 ? "selected" : ""}" data-idx="${idx}">
-          ${v.label}
-          <small>₹${v.price} • ${v.sub}</small>
-        </button>
-      `).join("");
+      Object.entries(cart).forEach(([id, qty]) => {
+        const product = MENU_ITEMS.find(m => m.id === id);
+        if (product) {
+          totalItems += qty;
+          totalAmount += product.price * qty;
+        }
+      });
 
-      const dietBtns = mDiets.querySelectorAll(".opt-tile");
-      if (currentItem.dietMode === "egg") {
-        dietChoice = "Classic (With Egg)";
-        dietBtns[0].style.display = "none";
-        dietBtns[1].style.display = "block";
-        dietBtns[1].classList.add("selected");
-        dietBtns[0].classList.remove("selected");
-      } else if (currentItem.dietMode === "eggless") {
-        dietChoice = "100% Eggless";
-        dietBtns[0].style.display = "block";
-        dietBtns[1].style.display = "none";
-        dietBtns[0].classList.add("selected");
-        dietBtns[1].classList.remove("selected");
+      headerCartCount.textContent = totalItems;
+      barItemCount.textContent = `${totalItems} ${totalItems === 1 ? 'Item' : 'Items'} Added`;
+      barTotalPrice.textContent = `₹${totalAmount}`;
+      drawerTotal.textContent = `₹${totalAmount}`;
+
+      if (totalItems > 0) {
+        floatingCartBar.classList.add('visible');
       } else {
-        dietChoice = activeDiet === "egg" ? "Classic (With Egg)" : "100% Eggless";
-        dietBtns[0].style.display = "block";
-        dietBtns[1].style.display = "block";
-        dietBtns.forEach((b) => b.classList.toggle("selected", b.dataset.diet === dietChoice));
-      }
-
-      syncModalNumbers();
-      itemOverlay.classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-
-    function syncModalNumbers() {
-      if (!currentItem) return;
-      const unit = currentItem.variants[variantIdx].price;
-      mUnitPrice.textContent = `₹${unit}`;
-      qtyDisplay.textContent = qty;
-      ctaQty.textContent = qty;
-      ctaSubtotal.textContent = `₹${unit * qty}`;
-    }
-
-    function closeModals() {
-      itemOverlay.classList.remove("open");
-      bagOverlay.classList.remove("open");
-      document.body.style.overflow = "";
-    }
-
-    function syncDock() {
-      const totalQty = bag.reduce((acc, x) => acc + x.qty, 0);
-      const totalAmt = bag.reduce((acc, x) => acc + x.unitPrice * x.qty, 0);
-      if (totalQty === 0) {
-        dockInfo.innerHTML = `Your Order Bag is <strong>empty</strong>`;
-        openBagBtn.textContent = `View Bag (0)`;
-      } else {
-        dockInfo.innerHTML = `<strong>${totalQty} ${totalQty === 1 ? "item" : "items"}</strong> • Total <strong>₹${totalAmt}</strong>`;
-        openBagBtn.textContent = `Review & Send (${totalQty})`;
+        floatingCartBar.classList.remove('visible');
       }
     }
 
-    function renderBag() {
-      const totalAmt = bag.reduce((acc, x) => acc + x.unitPrice * x.qty, 0);
-      bagGrandTotal.textContent = `₹${totalAmt}`;
-
-      if (!bag.length) {
-        bagList.innerHTML = `<div style="text-align:center; padding:24px 12px; color:var(--ink-sub); font-size:0.85rem;">Your bag is empty. Tap any item on the catalogue to add it here!</div>`;
+    function renderCartDrawer() {
+      const entries = Object.entries(cart);
+      if (entries.length === 0) {
+        cartItemsList.innerHTML = `
+          <div style="text-align:center; padding: 28px 10px;">
+            <div style="font-size: 2.2rem; margin-bottom: 8px;">🥪</div>
+            <p style="font-weight: 800; margin-bottom: 4px;">Your Panwich box is empty</p>
+            <p style="font-size: 0.85rem; color: var(--ink-muted);">Tap "+ Add" on any Panwich, combo, or coffee to start your direct order.</p>
+          </div>
+        `;
+        orderOptionsWrap.style.display = 'none';
+        drawerFoot.style.display = 'none';
         return;
       }
 
-      bagList.innerHTML = bag.map((item, idx) => `
-        <div class="bag-row">
-          <div class="bag-row-details">
-            <strong>${item.name}</strong>
-            <span>${item.variant} • ${item.diet} • ₹${item.unitPrice} each</span>
-            ${item.note ? `<span>Cake Message: "${item.note}"</span>` : ""}
-          </div>
-          <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
-            <strong style="font-size:0.94rem;">₹${item.unitPrice * item.qty}</strong>
-            <div class="mini-stepper">
-              <button type="button" data-bag-dec="${idx}">−</button>
-              <span>${item.qty}</span>
-              <button type="button" data-bag-inc="${idx}">+</button>
+      orderOptionsWrap.style.display = 'flex';
+      drawerFoot.style.display = 'block';
+
+      cartItemsList.innerHTML = entries.map(([id, qty]) => {
+        const item = MENU_ITEMS.find(m => m.id === id);
+        return `
+          <div class="cart-row">
+            <div>
+              <div class="cart-row-name">${item.name}</div>
+              <div class="cart-row-sub">₹${item.price} × ${qty} = <strong>₹${item.price * qty}</strong></div>
+            </div>
+            <div class="qty-stepper" style="height: 36px;">
+              <button type="button" onclick="updateQty('${id}', -1)">−</button>
+              <span>${qty}</span>
+              <button type="button" onclick="updateQty('${id}', 1)">+</button>
             </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join('');
     }
 
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2200);
-    }
-
-    catalogGrid.addEventListener("click", (e) => {
-      const card = e.target.closest(".card");
-      if (card) openItemModal(Number(card.dataset.id));
-    });
-
-    dietRail.addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip-diet");
-      if (!btn) return;
-      dietRail.querySelectorAll(".chip-diet").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeDiet = btn.dataset.diet;
-      renderCards();
-    });
-
-    catRail.addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip-cat");
-      if (!btn) return;
-      catRail.querySelectorAll(".chip-cat").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCat = btn.dataset.cat;
-      renderCards();
-    });
-
-    searchInput.addEventListener("input", (e) => {
-      query = e.target.value;
-      renderCards();
-    });
-
-    mVariants.addEventListener("click", (e) => {
-      const btn = e.target.closest(".opt-tile");
-      if (!btn) return;
-      mVariants.querySelectorAll(".opt-tile").forEach((b) => b.classList.remove("selected"));
-      btn.classList.add("selected");
-      variantIdx = Number(btn.dataset.idx);
-      syncModalNumbers();
-    });
-
-    mDiets.addEventListener("click", (e) => {
-      const btn = e.target.closest(".opt-tile");
-      if (!btn) return;
-      mDiets.querySelectorAll(".opt-tile").forEach((b) => b.classList.remove("selected"));
-      btn.classList.add("selected");
-      dietChoice = btn.dataset.diet;
-    });
-
-    document.getElementById("qtyMinus").addEventListener("click", () => {
-      if (qty > 1) {
-        qty -= 1;
-        syncModalNumbers();
-      }
-    });
-
-    document.getElementById("qtyPlus").addEventListener("click", () => {
-      if (qty < 25) {
-        qty += 1;
-        syncModalNumbers();
-      }
-    });
-
-    document.getElementById("confirmAddBtn").addEventListener("click", () => {
-      if (!currentItem) return;
-      const v = currentItem.variants[variantIdx];
-      const cakeMsg = currentItem.hasCakeMessage ? mNoteInput.value.trim() : "";
-      bag.push({
-        name: currentItem.name,
-        variant: v.label,
-        unitPrice: v.price,
-        qty,
-        diet: dietChoice,
-        note: cakeMsg
+    // Category Filter Listeners
+    document.querySelectorAll('.cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.cat;
+        renderMenu();
       });
-      syncDock();
-      closeModals();
-      toast(`Added ${qty} × ${currentItem.name} to Bag`);
     });
 
-    openBagBtn.addEventListener("click", () => {
-      renderBag();
-      bagOverlay.classList.add("open");
-      document.body.style.overflow = "hidden";
+    // Interactive Panwich Layer Peek
+    const panwichStage = document.getElementById('panwichStage');
+    const crunchText = document.getElementById('crunchText');
+    panwichStage.addEventListener('click', () => {
+      const isOpen = panwichStage.classList.toggle('exploded');
+      crunchText.textContent = isOpen
+        ? '🧀 Molten cheese + fresh veggies + chili sauce!'
+        : '👆 Tap Panwich to peek inside';
     });
 
-    bagList.addEventListener("click", (e) => {
-      const dec = e.target.closest("[data-bag-dec]");
-      const inc = e.target.closest("[data-bag-inc]");
-      if (dec) {
-        const i = Number(dec.dataset.bagDec);
-        if (bag[i].qty > 1) bag[i].qty -= 1;
-        else bag.splice(i, 1);
-        syncDock();
-        renderBag();
-      }
-      if (inc) {
-        const i = Number(inc.dataset.bagInc);
-        bag[i].qty += 1;
-        syncDock();
-        renderBag();
-      }
+    // Day / Night Kiosk Vibe Toggle
+    const vibeToggle = document.getElementById('vibeToggle');
+    const vibeIcon = document.getElementById('vibeIcon');
+    const vibeLabel = document.getElementById('vibeLabel');
+    vibeToggle.addEventListener('click', () => {
+      const isNight = document.body.classList.toggle('night-mode');
+      vibeIcon.textContent = isNight ? '☀️' : '🌙';
+      vibeLabel.textContent = isNight ? 'Day Vibe' : 'Night Vibe';
     });
 
-    document.getElementById("sendWaBtn").addEventListener("click", () => {
-      if (!bag.length) {
-        toast("Please add at least one item first");
-        return;
-      }
-      const grand = bag.reduce((s, x) => s + x.unitPrice * x.qty, 0);
-      const lines = bag.map(
-        (x, i) =>
-          `${i + 1}. *${x.qty} × ${x.name}* (${x.variant} • ${x.diet}) — ₹${x.unitPrice * x.qty}${x.note ? `\n   _Cake Message: ${x.note}_` : ""}`
-      );
+    // Drawer Open / Close
+    function openDrawer() {
+      renderCartDrawer();
+      cartDrawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
+    }
 
-      const text = [
-        `Hi *${BRAND_NAME}*! I'd like to place this order from your Digital Catalogue:`,
-        ``,
-        ...lines,
-        ``,
-        `💰 *Estimated Total:* ₹${grand}`,
-        `📅 *Required Date:* ${bagDate.value || "Flexible"}`,
-        `🛵 *Fulfilment:* ${bagMode.value}`,
-        ``,
-        `Please confirm availability & payment details!`
-      ].join("\n");
+    function closeDrawer() {
+      cartDrawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+    }
 
-      window.open(`https://wa.me/${BAKER_PHONE}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    floatingCartBar.addEventListener('click', openDrawer);
+    document.getElementById('headerCartBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+
+    // Order Mode Toggle
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        orderMode = btn.dataset.mode;
+      });
     });
 
-    document.getElementById("closeItemBtn").addEventListener("click", closeModals);
-    document.getElementById("closeBagBtn").addEventListener("click", closeModals);
-    itemOverlay.addEventListener("click", (e) => { if (e.target === itemOverlay) closeModals(); });
-    bagOverlay.addEventListener("click", (e) => { if (e.target === bagOverlay) closeModals(); });
+    // Send Pre-Formatted Order to JKT's Panwich WhatsApp (7058042732)
+    document.getElementById('sendWhatsAppBtn').addEventListener('click', () => {
+      const entries = Object.entries(cart);
+      if (entries.length === 0) return;
 
-    document.getElementById("shareBtn").addEventListener("click", async () => {
-      const shareData = {
-        title: `${BRAND_NAME} — Digital Bakery Catalogue`,
-        text: "Browse cakes, brownies & hampers and order directly on WhatsApp:",
-        url: window.location.href
-      };
-      if (navigator.share) {
-        try { await navigator.share(shareData); } catch (_) {}
-      } else {
-        navigator.clipboard?.writeText(window.location.href);
-        toast("Catalogue link copied!");
-      }
+      let total = 0;
+      const lines = entries.map(([id, qty], idx) => {
+        const item = MENU_ITEMS.find(m => m.id === id);
+        const sub = item.price * qty;
+        total += sub;
+        return `${idx + 1}. ${item.name} × ${qty} — ₹${sub}`;
+      });
+
+      const note = document.getElementById('orderNote').value.trim();
+      let message = `Hi JKT's Panwich™! 🥪 I'd like to place a direct order:\n\n`;
+      message += lines.join('\n');
+      message += `\n\n*Total: ₹${total}*`;
+      message += `\n*Order Type:* ${orderMode}`;
+      if (note) message += `\n*Note:* ${note}`;
+
+      const waUrl = `https://wa.me/917058042732?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener');
     });
 
-    renderCards();
-    syncDock();
+    // Initial Render
+    renderMenu();
   </script>
 </body>
 </html>
