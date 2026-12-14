@@ -52,8 +52,9 @@
     }
 
     html, body {
-      max-width: 100%;
-      overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: clip;
       background-color: var(--bg-cream);
       color: var(--ink-dark);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -66,6 +67,12 @@
       letter-spacing: -0.01em;
     }
 
+    .price-num {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
     .container {
       width: 100%;
       max-width: 1140px;
@@ -73,20 +80,20 @@
       padding: 0 16px;
     }
 
-    /* Crisp Compact Sticky Header (Zero Wrapping / Zero Clipping) */
+    /* Sticky Header */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 90;
       height: var(--nav-height);
-      background: rgba(255, 248, 238, 0.92);
+      background: rgba(255, 248, 238, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 2px solid var(--border-ink);
     }
 
     body.night-mode .site-header {
-      background: rgba(20, 23, 21, 0.92);
+      background: rgba(20, 23, 21, 0.94);
     }
 
     .header-inner {
@@ -146,7 +153,7 @@
     .brand-title {
       font-family: 'Fredoka', sans-serif;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
@@ -224,7 +231,6 @@
       flex-shrink: 0;
     }
 
-    /* Hide text label on small screens so Night toggle is a clean 38x38 icon button */
     .vibe-label-text {
       display: none;
     }
@@ -244,8 +250,8 @@
       background: var(--brand-green);
       color: #FFFFFF;
       border-bottom: 2px solid var(--border-ink);
-      padding: 7px 0;
-      font-size: 0.76rem;
+      padding: 7px 12px;
+      font-size: 0.75rem;
       font-weight: 700;
     }
 
@@ -253,7 +259,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       text-align: center;
     }
 
@@ -266,25 +272,24 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       min-height: 46px;
-      padding: 11px 20px;
+      padding: 11px 18px;
       border-radius: var(--radius-pill);
       border: 2px solid var(--border-ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       text-decoration: none;
       cursor: pointer;
       box-shadow: var(--shadow-hard);
       transition: transform var(--transition), box-shadow var(--transition), background-color 0.2s;
       user-select: none;
-      white-space: nowrap;
     }
 
     .btn svg {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
     }
 
@@ -307,16 +312,15 @@
       color: var(--ink-dark);
     }
 
-    /* Hero Section */
+    /* Hero Section - Zero Clipping */
     .hero {
       position: relative;
       padding: 20px 0 32px;
-      overflow: hidden;
       border-bottom: 2px solid var(--border-ink);
       background:
         repeating-conic-gradient(
           from 0deg at 78% 45%,
-          rgba(255, 107, 0, 0.09) 0deg 12deg,
+          rgba(255, 107, 0, 0.08) 0deg 12deg,
           transparent 12deg 24deg
         ),
         var(--bg-cream);
@@ -324,28 +328,25 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 22px;
       align-items: center;
     }
 
-    /* Clean Single-Row Scrollable/Compact Pills on Mobile */
-    .badge-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      margin-bottom: 12px;
-      padding-bottom: 2px;
+    .hero-copy {
+      min-width: 0;
+      width: 100%;
     }
 
-    .badge-row::-webkit-scrollbar {
-      display: none;
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
     }
 
     .pill-tag {
-      flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -355,7 +356,6 @@
       font-weight: 800;
       border: 1.5px solid var(--border-ink);
       background: var(--bg-card);
-      white-space: nowrap;
     }
 
     .pill-tag.veg {
@@ -389,9 +389,10 @@
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 8.2vw, 3.6rem);
-      line-height: 1.05;
+      font-size: clamp(1.9rem, 7.6vw, 3.55rem);
+      line-height: 1.06;
       margin-bottom: 10px;
+      overflow-wrap: break-word;
     }
 
     .hero h1 .highlight {
@@ -399,40 +400,34 @@
     }
 
     .hero-lead {
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--ink-muted);
       max-width: 520px;
       margin-bottom: 18px;
       font-weight: 500;
     }
 
-    /* Side-by-Side Primary & Secondary CTAs on Mobile */
+    /* Responsive Wrap-Safe CTAs */
     .hero-cta-group {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 16px;
+      width: 100%;
     }
 
     .hero-cta-group .btn {
-      padding: 10px 14px;
-      font-size: 0.86rem;
+      flex: 1 1 140px;
     }
 
     .trust-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px 16px;
+      gap: 6px 12px;
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--ink-muted);
-    }
-
-    .trust-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
     }
 
     .trust-item strong {
@@ -441,6 +436,8 @@
 
     /* Hero Interactive Showcase Card */
     .hero-showcase {
+      min-width: 0;
+      width: 100%;
       background: repeating-conic-gradient(
         from 0deg at 50% 55%,
         #FF7B00 0deg 15deg,
@@ -448,8 +445,8 @@
       );
       border: 2.5px solid var(--border-ink);
       border-radius: 22px;
-      padding: 18px;
-      box-shadow: 5px 5px 0 var(--border-ink);
+      padding: 16px;
+      box-shadow: 4px 4px 0 var(--border-ink);
       color: #FFFFFF;
     }
 
@@ -457,6 +454,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 8px;
     }
 
@@ -471,16 +469,26 @@
       letter-spacing: 0.05em;
     }
 
+    .showcase-price-pill {
+      background: #FFFFFF;
+      color: #1E1915;
+      border: 1.5px solid #1E1915;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+    }
+
     .showcase-title {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.55rem;
-      line-height: 1.05;
+      font-size: clamp(1.35rem, 5.5vw, 1.7rem);
+      line-height: 1.08;
       text-shadow: 2px 2px 0 #1E1915;
     }
 
     .panwich-stage {
       margin: 6px auto;
-      max-width: 270px;
+      max-width: 260px;
       cursor: pointer;
       user-select: none;
     }
@@ -514,28 +522,29 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       background: rgba(30, 25, 21, 0.88);
       padding: 8px 12px;
       border-radius: 14px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
 
     .crunch-hint {
       font-weight: 700;
       color: #FFE5C2;
+      min-width: 0;
     }
 
     /* Section Styling */
     .section {
-      padding: 36px 0;
+      padding: 34px 0;
     }
 
     .section-head {
       display: flex;
       flex-direction: column;
       gap: 4px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .section-eyebrow {
@@ -555,13 +564,78 @@
       line-height: 1.1;
     }
 
+    /* Menu Search Bar */
+    .search-bar-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-bar-box .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .menu-search-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 42px 0 42px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-ink);
+      background: var(--bg-card);
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-hard-sm);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .menu-search-input::placeholder {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .menu-search-input:focus {
+      border-color: var(--brand-orange);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-warm);
+      color: var(--ink-dark);
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-search-btn.visible {
+      display: flex;
+    }
+
     /* Sticky Category Filter Bar */
     .filter-bar-wrap {
       position: sticky;
       top: var(--nav-height);
       z-index: 80;
       background: var(--bg-cream);
-      padding: 10px 0;
+      padding: 8px 0 10px;
       border-bottom: 1.5px solid rgba(30, 25, 21, 0.1);
       margin-bottom: 18px;
     }
@@ -602,7 +676,7 @@
     /* Menu Grid */
     .menu-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
     }
 
@@ -616,6 +690,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
+      min-width: 0;
     }
 
     .item-badges {
@@ -641,7 +716,7 @@
 
     .item-name {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       line-height: 1.2;
       margin-bottom: 5px;
     }
@@ -665,22 +740,25 @@
       border-top-color: rgba(255, 248, 238, 0.14);
     }
 
+    /* Normal Clean Price Typography */
     .item-price {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.28rem;
-      font-weight: 700;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-dark);
     }
 
     .add-btn {
-      min-width: 98px;
-      height: 40px;
+      min-width: 94px;
+      height: 38px;
       border-radius: var(--radius-pill);
       border: 2px solid var(--border-ink);
       background: var(--brand-orange);
       color: #FFFFFF;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
       box-shadow: var(--shadow-hard-sm);
       transition: transform 0.15s ease;
@@ -694,7 +772,7 @@
     .qty-stepper {
       display: inline-flex;
       align-items: center;
-      height: 40px;
+      height: 38px;
       border-radius: var(--radius-pill);
       border: 2px solid var(--border-ink);
       background: var(--brand-green);
@@ -704,7 +782,7 @@
     }
 
     .qty-stepper button {
-      width: 36px;
+      width: 34px;
       height: 100%;
       border: none;
       background: transparent;
@@ -715,16 +793,17 @@
     }
 
     .qty-stepper span {
-      min-width: 26px;
+      min-width: 24px;
       text-align: center;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
     }
 
     /* Brand Pillars */
     .story-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
     }
 
@@ -770,16 +849,16 @@
       color: #FFFFFF;
       border: 2.5px solid var(--border-ink);
       border-radius: 22px;
-      padding: 22px 18px;
-      box-shadow: 5px 5px 0 var(--border-ink);
+      padding: 20px 16px;
+      box-shadow: 4px 4px 0 var(--border-ink);
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 18px;
       align-items: center;
     }
 
     .kiosk-box h2 {
-      font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+      font-size: clamp(1.45rem, 4.5vw, 2.1rem);
       margin-bottom: 6px;
     }
 
@@ -787,7 +866,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       margin: 12px 0 18px;
       color: #E8F7EE;
     }
@@ -799,7 +878,7 @@
     }
 
     .kiosk-actions .btn {
-      flex: 1 1 160px;
+      flex: 1 1 150px;
     }
 
     /* Floating Bottom Cart Bar */
@@ -839,8 +918,10 @@
     }
 
     .cart-bar-total {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.18rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.12rem;
+      font-variant-numeric: tabular-nums;
     }
 
     .cart-bar-cta {
@@ -942,6 +1023,7 @@
     .cart-row-sub {
       font-size: 0.8rem;
       color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
     }
 
     .order-options {
@@ -1007,16 +1089,16 @@
       font-size: 0.96rem;
     }
 
-    /* Clean, Structured Brand Footer */
+    /* Clean Multi-Column Footer */
     .site-footer {
       border-top: 2px solid var(--border-ink);
       background: var(--bg-warm);
-      padding: 36px 0 84px;
+      padding: 34px 0 84px;
     }
 
     .footer-top {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 24px;
       padding-bottom: 24px;
       border-bottom: 1.5px solid rgba(30, 25, 21, 0.14);
@@ -1035,12 +1117,12 @@
 
     .footer-cols {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
     }
 
     .footer-col h4 {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--brand-green);
@@ -1062,7 +1144,7 @@
     .footer-col a, .footer-col li {
       color: var(--ink-dark);
       text-decoration: none;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
     }
 
@@ -1107,32 +1189,27 @@
       }
 
       .hero-grid {
-        grid-template-columns: 1.15fr 0.85fr;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
         gap: 40px;
       }
 
-      .hero-cta-group {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-
       .hero-cta-group .btn {
+        flex: 0 1 auto;
         padding: 12px 22px;
         font-size: 0.94rem;
       }
 
       .menu-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 20px;
       }
 
       .story-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
 
       .kiosk-box {
-        grid-template-columns: 1.3fr 0.7fr;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
         padding: 32px 36px;
       }
 
@@ -1169,7 +1246,7 @@
 
     @media (min-width: 1024px) {
       .menu-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
   </style>
@@ -1210,7 +1287,7 @@
             <path d="M3 6h18"/>
             <path d="M16 10a4 4 0 0 1-8 0"/>
           </svg>
-          <span id="headerCartCount">0</span>
+          <span class="price-num" id="headerCartCount">0</span>
         </button>
       </div>
     </div>
@@ -1228,7 +1305,7 @@
   <main id="top">
     <section class="hero">
       <div class="container hero-grid">
-        <div>
+        <div class="hero-copy">
           <div class="badge-row">
             <span class="pill-tag veg"><span class="veg-dot"></span> 100% Pure Veg</span>
             <span class="pill-tag">Woman-Led Brand</span>
@@ -1264,7 +1341,7 @@
         <div class="hero-showcase">
           <div class="showcase-top">
             <span class="showcase-label">All-Time Superhit</span>
-            <span style="font-weight: 800; font-size: 0.92rem;">₹160</span>
+            <span class="showcase-price-pill price-num">₹160</span>
           </div>
           <div class="showcase-title">JKT'S CLASSIC PANWICH</div>
 
@@ -1293,7 +1370,7 @@
 
           <div class="showcase-footer">
             <span class="crunch-hint" id="crunchText">Tap Panwich to peek inside</span>
-            <button type="button" class="add-btn" style="height: 34px; min-width: 88px; font-size: 0.8rem;" onclick="addToCart('classic')">+ Add ₹160</button>
+            <button type="button" class="add-btn price-num" style="height: 34px; min-width: 88px; font-size: 0.8rem;" onclick="addToCart('classic')">+ Add ₹160</button>
           </div>
         </div>
       </div>
@@ -1305,6 +1382,23 @@
         <div class="section-head">
           <span class="section-eyebrow">Slow-Roasted To Order</span>
           <h2 class="section-title">The JKT's Panwich™ Menu</h2>
+        </div>
+
+        <!-- Menu Search Input -->
+        <div class="search-bar-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            type="search"
+            id="menuSearchInput"
+            class="menu-search-input"
+            placeholder="Search Panwich, pesto, gochujang, fries, coffee..."
+            aria-label="Search menu items"
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Clear search">✕</button>
         </div>
 
         <div class="filter-bar-wrap">
@@ -1401,7 +1495,7 @@
     </section>
   </main>
 
-  <!-- Clean, Balanced Multi-Column Footer -->
+  <!-- Clean Multi-Column Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
@@ -1452,7 +1546,7 @@
   <div class="floating-cart-bar" id="floatingCartBar" role="button" tabindex="0" aria-label="View your order cart">
     <div>
       <span class="cart-bar-count" id="barItemCount">0 Items Added</span>
-      <span class="cart-bar-total" id="barTotalPrice">₹0</span>
+      <span class="cart-bar-total price-num" id="barTotalPrice">₹0</span>
     </div>
     <div class="cart-bar-cta">
       <span>Order on WhatsApp</span>
@@ -1490,7 +1584,7 @@
     <div class="drawer-foot" id="drawerFoot">
       <div class="total-line">
         <span>Total Payable at Kiosk</span>
-        <span class="font-display" style="font-size: 1.35rem; color: var(--brand-orange);" id="drawerTotal">₹0</span>
+        <span class="price-num" style="font-size: 1.25rem; font-weight: 800; color: var(--brand-orange);" id="drawerTotal">₹0</span>
       </div>
       <button type="button" class="btn btn-whatsapp" id="sendWhatsAppBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -1534,9 +1628,12 @@
 
     const cart = {};
     let activeCategory = 'all';
+    let searchQuery = '';
     let orderMode = 'Kiosk Pickup';
 
     const menuGrid = document.getElementById('menuGrid');
+    const menuSearchInput = document.getElementById('menuSearchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
     const floatingCartBar = document.getElementById('floatingCartBar');
     const barItemCount = document.getElementById('barItemCount');
     const barTotalPrice = document.getElementById('barTotalPrice');
@@ -1549,9 +1646,28 @@
     const drawerFoot = document.getElementById('drawerFoot');
 
     function renderMenu() {
-      const filtered = activeCategory === 'all'
-        ? MENU_ITEMS
-        : MENU_ITEMS.filter(item => item.cat === activeCategory);
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchesCat = activeCategory === 'all' || item.cat === activeCategory;
+        const matchesSearch = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.badge.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        menuGrid.innerHTML = `
+          <div class="menu-card" style="grid-column: 1 / -1; text-align: center; padding: 28px 16px;">
+            <p style="font-weight: 800; font-size: 1rem; margin-bottom: 4px;">No items matched "${searchQuery}"</p>
+            <p style="font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 12px;">Try searching for Classic, Pesto, Gochujang, Fries, or Coffee.</p>
+            <div>
+              <button type="button" class="add-btn" onclick="resetFilters()">Reset Search</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
 
       menuGrid.innerHTML = filtered.map(item => {
         const qty = cart[item.id] || 0;
@@ -1566,7 +1682,7 @@
               <p class="item-desc">${item.desc}</p>
             </div>
             <div class="item-footer">
-              <span class="item-price">₹${item.price}</span>
+              <span class="item-price price-num">₹${item.price}</span>
               ${qty === 0
                 ? `<button type="button" class="add-btn" onclick="addToCart('${item.id}')">+ Add</button>`
                 : `<div class="qty-stepper">
@@ -1580,6 +1696,29 @@
         `;
       }).join('');
     }
+
+    function resetFilters() {
+      searchQuery = '';
+      menuSearchInput.value = '';
+      clearSearchBtn.classList.remove('visible');
+      activeCategory = 'all';
+      document.querySelectorAll('.cat-pill').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+      renderMenu();
+    }
+
+    menuSearchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('visible', searchQuery.length > 0);
+      renderMenu();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      menuSearchInput.value = '';
+      clearSearchBtn.classList.remove('visible');
+      menuSearchInput.focus();
+      renderMenu();
+    });
 
     function addToCart(id) {
       cart[id] = (cart[id] || 0) + 1;
